@@ -11,7 +11,9 @@ npm install
 npm start
 ```
 
-Server berjalan pada port `3000` secara default. `PORT`, `GRAB_API`, `CLIENT_ID`, `CLIENT_SECRET`, `SCOPE`, dan `DATABASE_URL` dapat diatur melalui `.env`. Saat terhubung, backend membuat tabel `aggregator_orders` secara otomatis dan menyimpan snapshot pesanan untuk daftar serta riwayat. Jika `DATABASE_URL` tidak diatur, backend memakai penyimpanan memori lokal yang tidak bertahan setelah restart. Nilai `FRONTEND_ORIGIN` membatasi origin frontend yang diizinkan untuk permintaan lintas origin; frontend satu origin tidak memerlukan konfigurasi CORS.
+Server berjalan pada port `3000` secara default. `PORT`, `GRAB_API`, `CLIENT_ID`, `CLIENT_SECRET`, `SCOPE`, dan `DATABASE_URL` dapat diatur melalui `.env`. Ketika terhubung ke PostgreSQL, backend membuat tabel `merchants`, `menu_items`, `customers`, `orders`, `order_items`, `chat_sessions`, `chat_messages`, dan `order_status_history` secara otomatis. Menu dan pesanan disimpan ke tabel relasional tersebut. Jika `DATABASE_URL` tidak diatur, backend memakai penyimpanan memori lokal yang tidak bertahan setelah restart. Nilai `FRONTEND_ORIGIN` membatasi origin frontend yang diizinkan untuk permintaan lintas origin; frontend satu origin tidak memerlukan konfigurasi CORS.
+
+Atur `OWNER_USERNAME`, `OWNER_PASSWORD`, dan `JWT_SECRET` sebelum menjalankan API. Kredensial owner berasal dari konfigurasi server (tidak ada endpoint registrasi owner); gunakan password dan secret acak yang kuat. Endpoint operasional dashboard dan GrabFood memerlukan JWT owner. Token login berlaku selama 8 jam. Kode merchant opsional dapat diatur melalui `MERCHANT_CODE`, `PARTNER_MERCHANT_CODE`, `MERCHANT_NAME`, dan `MERCHANT_DESCRIPTION`.
 
 Untuk memperoleh token secara manual dari backend:
 
@@ -28,14 +30,38 @@ Semua endpoint mengembalikan JSON kecuali `GET /`.
 | Method | Path | Keterangan |
 | --- | --- | --- |
 | `GET` | `/api/health` | Status service |
-| `GET` | `/api/menu` | Menu dari Dummy GrabFood API |
-| `GET` | `/api/dashboard` | Ringkasan, pendapatan pesanan selesai, pesanan terbaru, status sumber |
-| `GET` | `/api/orders` | Pesanan dengan filter dan pagination |
-| `GET` | `/api/orders/history` | Pesanan berstatus `DELIVERED` atau `CANCELLED` |
-| `GET` | `/api/notifications?since=<ISO-8601>` | Pesanan dengan waktu masuk setelah timestamp; default 5 menit terakhir |
-| `GET` | `/api/orders/:id` | Detail pesanan berdasarkan ID atau nomor pendek |
-| `POST` | `/api/orders/simulate` | Membuat pesanan GrabFood simulasi |
-| `PATCH` | `/api/orders/:id/status` | Memperbarui status pesanan GrabFood |
+| `POST` | `/api/auth/login` | Login owner dan memperoleh JWT |
+| `GET` | `/api/auth/me` | Identitas owner dari JWT (Bearer) |
+| `GET` | `/api/menu` | Menu dari Dummy GrabFood API (Bearer owner) |
+| `GET` | `/api/dashboard` | Ringkasan pesanan (Bearer owner) |
+| `GET` | `/api/orders` | Pesanan dengan filter dan pagination (Bearer owner) |
+| `GET` | `/api/orders/history` | Riwayat pesanan (Bearer owner) |
+| `GET` | `/api/notifications?since=<ISO-8601>` | Pesanan terbaru (Bearer owner) |
+| `GET` | `/api/orders/:id` | Detail pesanan (Bearer owner) |
+| `POST` | `/api/orders/simulate` | Membuat pesanan GrabFood simulasi (Bearer owner) |
+| `PATCH` | `/api/orders/:id/status` | Memperbarui status pesanan (Bearer owner) |
+| `POST` | `/api/chat/sessions` | Membuat sesi chat pelanggan dengan nama dan nomor telepon |
+| `POST` | `/api/chat/sessions/:sessionId/messages` | Menyimpan pesan pelanggan pada sesi chat |
+
+Login owner:
+
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{"username":"owner","password":"<OWNER_PASSWORD>"}
+```
+
+Kirim token pada request ke endpoint owner menggunakan header `Authorization: Bearer <token>`. Endpoint chat publik menerima identitas sebelum sesi dibuat:
+
+```http
+POST /api/chat/sessions
+Content-Type: application/json
+
+{"name":"Nama pelanggan","phone":"+628123456789"}
+```
+
+Sesi dan pesan pelanggan disimpan di `chat_sessions` dan `chat_messages`. Endpoint tersebut belum memanggil layanan AI; integrasi AI dapat menggunakan pesan dan riwayat sesi pada tahap berikutnya.
 
 Filter daftar pesanan: `platform=GrabFood`, `status=ACCEPTED` (alias `state`), `search=<teks>`, `page=1`, dan `pageSize=25` (maksimum 100). Contoh:
 

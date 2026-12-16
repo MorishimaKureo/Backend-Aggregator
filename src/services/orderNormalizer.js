@@ -28,7 +28,7 @@ export function normalizeOrder(order) {
   );
   const address = receiver.address;
 
-  return {
+  const normalized = {
     id: `grabfood-${orderId}`,
     platform: 'GrabFood',
     orderId,
@@ -53,6 +53,8 @@ export function normalizeOrder(order) {
     ),
     source: 'grabfood',
   };
+  Object.defineProperty(normalized, 'sourceData', { value: order });
+  return normalized;
 }
 
 function normalizeItem(item) {

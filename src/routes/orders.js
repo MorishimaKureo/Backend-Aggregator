@@ -18,7 +18,9 @@ export function createOrderRouter({
 
   router.get('/menu', async (req, res, next) => {
     try {
-      res.json(await grabClient.getMenu());
+      const menu = await grabClient.getMenu();
+      await orderRepository.saveMenu(menu);
+      res.json(menu);
     } catch (error) {
       next(error);
     }

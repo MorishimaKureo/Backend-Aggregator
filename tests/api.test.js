@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { createApp } from '../src/app.js';
 import { GrabFoodClient } from '../src/services/grabFoodClient.js';
+import { signOwnerToken } from '../src/services/jwt.js';
 
 const sampleOrders = [
   {
@@ -35,7 +36,12 @@ const sampleOrders = [
 ];
 
 async function withServer(grabClient, run) {
-  const server = createServer(createApp({ grabClient }));
+  const server = createServer(createApp({
+    grabClient,
+    ownerUsername: 'owner',
+    ownerPassword: 'owner-password',
+    jwtSecret: 'test-jwt-secret',
+  }));
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const address = server.address();
   try {
@@ -47,6 +53,21 @@ async function withServer(grabClient, run) {
     server.closeAllConnections();
     await closed;
   }
+}
+
+async function ownerFetch(baseUrl, path, options = {}) {
+  const response = await fetch(`${baseUrl}${path}`, {
+    ...options,
+    headers: {
+      ...options.headers,
+      Authorization: `Bearer ${signTestToken()}`,
+    },
+  });
+  return response;
+}
+
+function signTestToken() {
+  return signOwnerToken('owner', 'test-jwt-secret');
 }
 
 function fakeGrabClient(overrides = {}) {
@@ -63,7 +84,7 @@ function fakeGrabClient(overrides = {}) {
 
 test('dashboard returns normalized operational summary', async () => {
   await withServer(fakeGrabClient(), async (baseUrl) => {
-    const response = await fetch(`${baseUrl}/api/dashboard`);
+    const response = await ownerFetch(baseUrl, '/api/dashboard');
     const body = await response.json();
 
     assert.equal(response.status, 200);
@@ -84,14 +105,15 @@ test('dashboard returns normalized operational summary', async () => {
 
 test('orders support filters, search, pagination, and history', async () => {
   await withServer(fakeGrabClient(), async (baseUrl) => {
-    const listResponse = await fetch(
-      `${baseUrl}/api/orders?platform=GrabFood&status=PROCESSING&search=matcha&pageSize=1`,
+    const listResponse = await ownerFetch(
+      baseUrl,
+      '/api/orders?platform=GrabFood&status=PROCESSING&search=matcha&pageSize=1',
     );
     const list = await listResponse.json();
     assert.equal(list.pagination.total, 1);
     assert.equal(list.data[0].orderNumber, 'GF-2');
 
-    const historyResponse = await fetch(`${baseUrl}/api/orders/history`);
+    const historyResponse = await ownerFetch(baseUrl, '/api/orders/history');
     const history = await historyResponse.json();
     assert.deepEqual(history.data.map((order) => order.status), ['CANCELLED', 'DELIVERED']);
   });
@@ -99,11 +121,12 @@ test('orders support filters, search, pagination, and history', async () => {
 
 test('notifications return recently received orders and validate the time cursor', async () => {
   await withServer(fakeGrabClient(), async (baseUrl) => {
-    const invalid = await fetch(`${baseUrl}/api/notifications?since=invalid-date`);
+    const invalid = await ownerFetch(baseUrl, '/api/notifications?since=invalid-date');
     assert.equal(invalid.status, 400);
 
-    const response = await fetch(
-      `${baseUrl}/api/notifications?since=2026-12-01T00%3A00%3A00.000Z`,
+    const response = await ownerFetch(
+      baseUrl,
+      '/api/notifications?since=2026-12-01T00%3A00%3A00.000Z',
     );
     const body = await response.json();
     assert.equal(response.status, 200);
@@ -122,8 +145,8 @@ test('stored orders remain available when an upstream source is temporarily unav
   });
 
   await withServer(grabClient, async (baseUrl) => {
-    await fetch(`${baseUrl}/api/orders`);
-    const response = await fetch(`${baseUrl}/api/orders`);
+    await ownerFetch(baseUrl, '/api/orders');
+    const response = await ownerFetch(baseUrl, '/api/orders');
     const body = await response.json();
 
     assert.equal(response.status, 200);
@@ -142,14 +165,14 @@ test('order status is validated and forwarded to GrabFood', async () => {
   });
 
   await withServer(grabClient, async (baseUrl) => {
-    const invalid = await fetch(`${baseUrl}/api/orders/GRAB-2/status`, {
+    const invalid = await ownerFetch(baseUrl, '/api/orders/GRAB-2/status', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: 'UNKNOWN' }),
     });
     assert.equal(invalid.status, 400);
 
-    const valid = await fetch(`${baseUrl}/api/orders/GF-2/status`, {
+    const valid = await ownerFetch(baseUrl, '/api/orders/GF-2/status', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ orderState: 'READY_FOR_COLLECTION' }),
@@ -182,4 +205,75 @@ test('GrabFood client requests and caches a server-side OAuth token', async () =
   assert.equal(calls.filter(({ url }) => url.endsWith('/oauth/token')).length, 1);
   assert.equal(calls[1].options.headers.Authorization, 'Bearer issued-token');
   assert.equal(JSON.parse(calls[0].options.body).client_secret, 'backend-secret');
+});
+
+test('only the configured owner can log in and access owner endpoints', async () => {
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const denied = await fetch(`${baseUrl}/api/dashboard`);
+    assert.equal(denied.status, 401);
+    const malformedToken = await fetch(`${baseUrl}/api/dashboard`, {
+      headers: { Authorization: 'Bearer bnVsbA.bnVsbA.invalid' },
+    });
+    assert.equal(malformedToken.status, 401);
+
+    const invalidLogin = await fetch(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'customer', password: 'owner-password' }),
+    });
+    assert.equal(invalidLogin.status, 401);
+
+    const login = await fetch(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'owner', password: 'owner-password' }),
+    });
+    const body = await login.json();
+    assert.equal(login.status, 200);
+    assert.equal(body.tokenType, 'Bearer');
+
+    const dashboard = await fetch(`${baseUrl}/api/dashboard`, {
+      headers: { Authorization: `Bearer ${body.token}` },
+    });
+    assert.equal(dashboard.status, 200);
+  });
+});
+
+test('chat sessions require customer identity and accept messages without owner auth', async () => {
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const invalid = await fetch(`${baseUrl}/api/chat/sessions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Sari' }),
+    });
+    assert.equal(invalid.status, 400);
+    const invalidSessionId = await fetch(`${baseUrl}/api/chat/sessions/not-an-id/messages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messageText: 'Halo' }),
+    });
+    assert.equal(invalidSessionId.status, 400);
+
+    const created = await fetch(`${baseUrl}/api/chat/sessions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Sari', phone: '+628123456789' }),
+    });
+    const sessionBody = await created.json();
+    assert.equal(created.status, 201);
+    assert.equal(sessionBody.data.sessionType, 'CUSTOMER');
+
+    const message = await fetch(
+      `${baseUrl}/api/chat/sessions/${sessionBody.data.chatSessionId}/messages`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messageText: 'Apa menu hari ini?' }),
+      },
+    );
+    const messageBody = await message.json();
+    assert.equal(message.status, 201);
+    assert.equal(messageBody.data.senderRole, 'CUSTOMER');
+    assert.equal(messageBody.data.messageText, 'Apa menu hari ini?');
+  });
 });

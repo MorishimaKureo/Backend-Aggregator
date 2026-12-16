@@ -2,10 +2,16 @@ import express from 'express';
 import { GrabFoodClient } from './services/grabFoodClient.js';
 import { createOrderRepository } from './services/orderRepository.js';
 import { createOrderRouter } from './routes/orders.js';
+import { createAuthRouter } from './routes/auth.js';
+import { createChatRouter } from './routes/chat.js';
+import { requireOwner } from './middleware/requireOwner.js';
 
 export function createApp({
   grabClient = new GrabFoodClient(),
   orderRepository = createOrderRepository(),
+  ownerUsername = process.env.OWNER_USERNAME,
+  ownerPassword = process.env.OWNER_PASSWORD,
+  jwtSecret = process.env.JWT_SECRET,
 } = {}) {
   const app = express();
   const allowedOrigin = process.env.FRONTEND_ORIGIN;
@@ -20,7 +26,7 @@ export function createApp({
 
     if (req.method === 'OPTIONS') {
       res.set('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
-      res.set('Access-Control-Allow-Headers', 'Content-Type');
+      res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
       return res.sendStatus(204);
     }
 
@@ -35,7 +41,9 @@ export function createApp({
     res.json({ success: true, service: 'food-order-aggregator' });
   });
 
-  app.use('/api', createOrderRouter({ grabClient, orderRepository }));
+  app.use('/api', createAuthRouter({ ownerUsername, ownerPassword, jwtSecret }));
+  app.use('/api', createChatRouter({ chatRepository: orderRepository }));
+  app.use('/api', requireOwner(jwtSecret), createOrderRouter({ grabClient, orderRepository }));
 
   app.use((req, res) => {
     res.status(404).json({
