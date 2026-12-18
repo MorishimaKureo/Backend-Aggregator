@@ -54,6 +54,7 @@ Semua endpoint mengembalikan JSON kecuali `GET /`.
 | `GET` | `/api/menu` | Menu dari Dummy GrabFood API (Bearer owner) |
 | `GET` | `/api/dashboard` | Ringkasan pesanan (Bearer owner) |
 | `GET` | `/api/orders` | Pesanan dengan filter dan pagination (Bearer owner) |
+| `POST` | `/api/orders` | Checkout publik dari Website; backend menghitung harga dan menyimpan pesanan |
 | `GET` | `/api/orders/history` | Riwayat pesanan (Bearer owner) |
 | `GET` | `/api/notifications?since=<ISO-8601>` | Pesanan terbaru (Bearer owner) |
 | `GET` | `/api/orders/:id` | Detail pesanan (Bearer owner) |
@@ -104,6 +105,8 @@ Respons daftar memiliki bentuk:
 Objek pesanan ternormalisasi mencakup `id`, `platform`, `orderId`, `orderNumber`, `status`, `orderTime`, `customer`, `items`, `total`, `currency`, dan `notes`. Setiap request daftar/dashboard mengambil data terbaru dari sumber; frontend dapat melakukan polling secara berkala.
 
 API aggregator memperbarui snapshot pesanan pada setiap request daftar/dashboard dan menyimpannya ke PostgreSQL bila `DATABASE_URL` tersedia. Jika suatu sumber sementara gagal, snapshot tersimpan tetap dapat dilihat dan respons mencantumkan status sumber yang gagal.
+
+Checkout Website mengirim `customer: { name, phone }`, `items: [{ id, quantity }]`, dan `notes` ke `POST /api/orders` tanpa Bearer token. Backend menerima ID menu Website yang dikenal, mengabaikan harga dari browser, menghitung total dari katalog server, lalu menyimpan pesanan dengan `platform: "Website"`, status `PENDING_PAYMENT`, dan `paymentStatus: "pending"`. Pesanan Website ikut tampil pada daftar/dashboard owner tetapi tidak dapat diproses sampai pembayaran tersedia. Terapkan migrasi database baru dengan `npm run db:migrate` sebelum menggunakan checkout pada PostgreSQL.
 
 ## Pengembangan
 

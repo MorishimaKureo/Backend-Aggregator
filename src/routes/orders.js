@@ -179,6 +179,12 @@ export function createOrderRouter({
           message: `Pesanan ${req.params.id} tidak ditemukan.`,
         });
       }
+      if (order.platform === 'Website' && order.paymentStatus !== 'paid') {
+        return res.status(409).json({
+          error: 'website_order_payment_pending',
+          message: 'Pesanan Website hanya dapat diproses setelah pembayaran lunas.',
+        });
+      }
       const result = await grabClient.updateOrderStatus(order.orderId, status);
       const updatedOrder = normalizeOrder(result.order ?? result);
       await orderRepository.save([updatedOrder]);

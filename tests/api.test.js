@@ -5,6 +5,7 @@ import { createApp } from '../src/app.js';
 import { GrabFoodClient } from '../src/services/grabFoodClient.js';
 import { AIServiceClient } from '../src/services/aiServiceClient.js';
 import { signOwnerToken } from '../src/services/jwt.js';
+import { MemoryOrderRepository } from '../src/services/orderRepository.js';
 
 const sampleOrders = [
   {
@@ -119,6 +120,88 @@ test('orders support filters, search, pagination, and history', async () => {
     const history = await historyResponse.json();
     assert.deepEqual(history.data.map((order) => order.status), ['CANCELLED', 'DELIVERED']);
   });
+});
+
+test('public website checkout is saved on the backend at server menu prices', async () => {
+  const orderRepository = new MemoryOrderRepository();
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer: { name: 'Sari', phone: '+628123456789' },
+        items: [{ id: 'p1', quantity: 2, price: 1 }],
+        notes: 'Less ice',
+      }),
+    });
+    const { data: created } = await response.json();
+
+    assert.equal(response.status, 201);
+    assert.match(created.orderId, /^TN-/);
+    assert.equal(created.platform, 'Website');
+    assert.equal(created.status, 'PENDING_PAYMENT');
+    assert.equal(created.paymentStatus, 'pending');
+    assert.equal(created.total, 30000);
+    assert.equal(created.items[0].unitPrice, 15000);
+
+    const listResponse = await ownerFetch(baseUrl, '/api/orders?platform=Website');
+    const list = await listResponse.json();
+    assert.equal(list.data.length, 1);
+    assert.equal(list.data[0].orderId, created.orderId);
+  }, { orderRepository });
+});
+
+test('website checkout rejects unknown menu items and invalid quantities', async () => {
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    for (const item of [{ id: 'unknown', quantity: 1 }, { id: 'p1', quantity: 0 }]) {
+      const response = await fetch(`${baseUrl}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer: { name: 'Sari', phone: '08123456789' },
+          items: [item],
+        }),
+      });
+      assert.equal(response.status, 400);
+      assert.equal((await response.json()).error, 'invalid_order');
+    }
+  });
+});
+
+test('unpaid website orders cannot be forwarded to the GrabFood status API', async () => {
+  const orderRepository = new MemoryOrderRepository();
+  let statusUpdateCalled = false;
+  const grabClient = fakeGrabClient({
+    updateOrderStatus: async () => {
+      statusUpdateCalled = true;
+      return { order: sampleOrders[0] };
+    },
+  });
+
+  await withServer(grabClient, async (baseUrl) => {
+    const checkout = await fetch(`${baseUrl}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer: { name: 'Sari', phone: '08123456789' },
+        items: [{ id: 'p1', quantity: 1 }],
+      }),
+    });
+    const { data: created } = await checkout.json();
+    const response = await ownerFetch(
+      baseUrl,
+      `/api/orders/${encodeURIComponent(created.orderId)}/status`,
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'PROCESSING' }),
+      },
+    );
+
+    assert.equal(response.status, 409);
+    assert.equal((await response.json()).error, 'website_order_payment_pending');
+    assert.equal(statusUpdateCalled, false);
+  }, { orderRepository });
 });
 
 test('notifications return recently received orders and validate the time cursor', async () => {

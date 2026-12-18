@@ -35,8 +35,13 @@ export class MemoryOrderRepository {
     }
   }
 
+  async createWebsiteOrder(order) {
+    this.orders.set(order.id, order);
+    return order;
+  }
+
   async list() {
-    return [...this.orders.values()].filter((order) => order.platform === 'GrabFood');
+    return [...this.orders.values()];
   }
 
   async saveMenu(payload) {
@@ -215,6 +220,73 @@ export class PostgresOrderRepository {
     }
   }
 
+  async createWebsiteOrder(order) {
+    await this.initialize();
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const merchantId = await this.getMerchantId(client);
+      const customerResult = await client.query(
+        `INSERT INTO customers (customer_name, phone)
+         VALUES ($1, $2)
+         ON CONFLICT (phone) DO UPDATE SET customer_name = EXCLUDED.customer_name
+         RETURNING customer_id`,
+        [order.customer.name, order.customer.phone],
+      );
+      const customerId = customerResult.rows[0].customer_id;
+      const receiver = {
+        name: order.customer.name,
+        phones: order.customer.phone,
+        address: { deliveryInstruction: order.notes },
+      };
+      const result = await client.query(
+        `INSERT INTO orders
+          (merchant_id, customer_id, aggregator_order_id, external_order_id, order_number,
+           order_time, submit_time, status, price, currency, receiver, total, platform,
+           payment_status)
+         VALUES ($1, $2, $3, $3, $3, $4::timestamptz, $4::timestamptz, $5,
+           $6::jsonb, $7::jsonb, $8::jsonb, $9, $10, $11)
+         RETURNING order_pk`,
+        [
+          merchantId,
+          customerId,
+          order.id,
+          order.orderTime,
+          order.status,
+          JSON.stringify({ total: order.total }),
+          JSON.stringify({ code: order.currency }),
+          JSON.stringify(receiver),
+          order.total,
+          order.platform,
+          order.paymentStatus,
+        ],
+      );
+      const orderPk = result.rows[0].order_pk;
+
+      for (const item of order.items) {
+        await client.query(
+          `INSERT INTO order_items
+            (order_pk, source_item_id, item_name, quantity, unit_price)
+           VALUES ($1, $2, $3, $4, $5)`,
+          [orderPk, item.id, item.name, item.quantity, item.unitPrice],
+        );
+      }
+
+      await client.query(
+        `INSERT INTO order_status_history (order_pk, status, change_source)
+         VALUES ($1, $2, 'website')`,
+        [orderPk, order.status],
+      );
+      await client.query('COMMIT');
+      return order;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
   async saveMenu(payload) {
     await this.initialize();
     const items = Array.isArray(payload?.data) ? payload.data : [];
@@ -248,10 +320,9 @@ export class PostgresOrderRepository {
       `SELECT o.aggregator_order_id, o.external_order_id, o.order_number, o.status,
               o.order_time, o.total, o.platform, o.receiver, o.currency,
               oi.source_item_id, oi.grab_item_id, oi.item_name, oi.quantity,
-              oi.unit_price, oi.specifications
+              oi.unit_price, oi.specifications, o.payment_status
        FROM orders o
        LEFT JOIN order_items oi ON oi.order_pk = o.order_pk
-       WHERE o.platform = 'GrabFood'
        ORDER BY o.order_time DESC NULLS LAST, o.updated_at DESC, oi.order_item_pk`,
     );
     const orders = new Map();
@@ -278,7 +349,8 @@ export class PostgresOrderRepository {
           total: Number(row.total),
           currency: row.currency?.code ?? (typeof row.currency === 'string' ? row.currency : 'IDR'),
           notes: address?.deliveryInstruction ?? '',
-          source: 'grabfood',
+          paymentStatus: row.payment_status,
+          source: row.platform === 'Website' ? 'Website' : 'grabfood',
         };
         orders.set(row.aggregator_order_id, order);
       }

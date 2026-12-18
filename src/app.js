@@ -2,6 +2,7 @@ import express from 'express';
 import { GrabFoodClient } from './services/grabFoodClient.js';
 import { createOrderRepository } from './services/orderRepository.js';
 import { createOrderRouter } from './routes/orders.js';
+import { createCustomerOrderRouter } from './routes/customerOrders.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createChatRouter } from './routes/chat.js';
 import { requireOwner } from './middleware/requireOwner.js';
@@ -46,6 +47,7 @@ export function createApp({
 
   app.use('/api', createAuthRouter({ ownerUsername, ownerPassword, jwtSecret }));
   app.use('/api', createChatRouter({ chatRepository: orderRepository, aiClient }));
+  app.use('/api/orders', createCustomerOrderRouter({ orderRepository }));
   app.use('/api', requireOwner(jwtSecret, {
     allowDevelopmentSimulation: nodeEnv === 'development',
   }), createOrderRouter({ grabClient, orderRepository }));

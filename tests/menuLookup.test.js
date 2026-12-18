@@ -50,3 +50,44 @@ test('Saving an order keeps the line ID and links the menu for that merchant', a
 
   assert.deepEqual(inserted.slice(0, 4), [42, 23, 'item-1', item.grabItemID]);
 });
+
+test('Saving a Website order writes pending payment and its line items transactionally', async () => {
+  const { PostgresOrderRepository } = await import('../src/services/orderRepository.js');
+  const repository = new PostgresOrderRepository('test');
+  const statements = [];
+  const client = {
+    async query(sql, values) {
+      statements.push({ sql, values });
+      if (sql.includes('INSERT INTO merchants')) return { rows: [{ merchant_id: 7 }] };
+      if (sql.includes('INSERT INTO customers')) return { rows: [{ customer_id: 8 }] };
+      if (sql.includes('INSERT INTO orders')) return { rows: [{ order_pk: 42 }] };
+      return { rows: [] };
+    },
+    release() {},
+  };
+  repository.ready = Promise.resolve();
+  repository.pool = { connect: async () => client };
+
+  await repository.createWebsiteOrder({
+    id: 'TN-test',
+    orderTime: '2026-12-01T10:00:00.000Z',
+    status: 'PENDING_PAYMENT',
+    paymentStatus: 'pending',
+    platform: 'Website',
+    customer: { name: 'Sari', phone: '08123456789' },
+    items: [{ id: 'p1', name: 'Butterscotch Coffee Latte', quantity: 2, unitPrice: 15000 }],
+    total: 30000,
+    currency: 'IDR',
+    notes: '',
+  });
+
+  assert.ok(statements.some(({ sql, values }) =>
+    sql.includes('payment_status') && values.includes('pending'),
+  ));
+  assert.deepEqual(
+    statements.find(({ sql }) => sql.includes('INSERT INTO order_items')).values,
+    [42, 'p1', 'Butterscotch Coffee Latte', 2, 15000],
+  );
+  assert.equal(statements[0].sql, 'BEGIN');
+  assert.equal(statements.at(-1).sql, 'COMMIT');
+});
