@@ -1,0 +1,154 @@
+{
+  "orders": [
+    {
+      "orderID": "GRAB-1",
+      "shortOrderNumber": "GF-1",
+      "orderState": "DELIVERED",
+      "orderTime": "2026-12-01T10:00:00.000Z",
+      "items": [
+        {
+          "id": "m1",
+          "name": "Kopi Susu",
+          "quantity": 2,
+          "price": 18000
+        }
+      ],
+      "price": {
+        "total": 36000
+      }
+    },
+    {
+      "orderID": "GRAB-2",
+      "shortOrderNumber": "GF-2",
+      "orderState": "PROCESSING",
+      "orderTime": "2026-12-02T10:00:00.000Z",
+      "items": [
+        {
+          "id": "m2",
+          "name": "Matcha Latte",
+          "quantity": 1,
+          "price": 22000
+        }
+      ],
+      "price": {
+        "total": 22000
+      }
+    },
+    {
+      "orderID": "GRAB-3",
+      "shortOrderNumber": "GF-3",
+      "orderState": "CANCELLED",
+      "orderTime": "2026-12-03T10:00:00.000Z",
+      "items": [],
+      "price": {
+        "total": 12000
+      }
+    },
+    {
+      "orderID": "GRAB-123456-123",
+      "shortOrderNumber": "GF-123",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-04T10:30:00.000Z",
+      "submitTime": "2026-12-04T10:32:00.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "items": [],
+      "price": {
+        "subtotal": 20000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 30000,
+        "total": 30000
+      }
+    },
+    {
+      "orderID": "LAB-4",
+      "shortOrderNumber": "LAB-04",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-04T10:30:00.000Z",
+      "submitTime": "2026-12-04T10:32:00.000Z",
+      "orderState": " accepted ",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "items": [
+        {
+          "id": "MN-01",
+          "name": "Caramel Matcha Latte",
+          "quantity": 1,
+          "price": 20000
+        }
+      ],
+      "price": {
+        "subtotal": 20000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 30000,
+        "total": 30000
+      }
+    },
+    {
+      "orderID": "",
+      "shortOrderNumber": "LAB-04",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-04T10:30:00.000Z",
+      "submitTime": "2026-12-04T10:32:00.000Z",
+      "orderState": " accepted ",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "items": [
+        {
+          "id": "MN-01",
+          "name": "Caramel Matcha Latte",
+          "quantity": -2,
+          "price": 20000
+        }
+      ],
+      "price": {
+        "subtotal": 20000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 30000,
+        "total": 30000
+      }
+    },
+    {
+      "orderID": "GRAB-1",
+      "shortOrderNumber": "GF-1",
+      "orderState": "DELIVERED",
+      "orderTime": "2026-12-01T10:00:00.000Z",
+      "items": [
+        {
+          "id": "m1",
+          "name": "Kopi Susu",
+          "quantity": 2,
+          "price": 18000
+        }
+      ],
+      "price": {
+        "total": 36000
+      }
+    }
+  ]
+}

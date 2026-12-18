@@ -1,3 +1,21 @@
+import { findCatalogEntry, getMenuLookup } from './menuLookup.js';
+
+async function resolveMenuId(client, merchantId, item) {
+  const { sourceId, catalogId } = getMenuLookup(item);
+  if (sourceId == null && catalogId == null) return null;
+
+  const { rows } = await client.query(
+    `SELECT menu_id, external_menu_id AS id, menu_name AS name
+     FROM menu_items
+     WHERE merchant_id = $1 AND external_menu_id IN ($2, $3)`,
+    [merchantId, sourceId, catalogId],
+  );
+
+  // Pertahankan lookup langsung untuk sumber lama tanpa kode katalog tambahan.
+  if (catalogId == null) return rows[0]?.menu_id ?? null;
+  return findCatalogEntry(item, rows)?.menu_id ?? null;
+}
+
 export class MemoryOrderRepository {
   constructor() {
     this.orders = new Map();
@@ -147,12 +165,7 @@ export class PostgresOrderRepository {
         for (let index = 0; index < order.items.length; index += 1) {
           const item = order.items[index];
           const sourceItem = sourceItems[index] ?? {};
-          const menuId = sourceItem.id == null
-            ? null
-            : (await client.query(
-              'SELECT menu_id FROM menu_items WHERE merchant_id = $1 AND external_menu_id = $2',
-              [merchantId, String(sourceItem.id)],
-            )).rows[0]?.menu_id ?? null;
+          const menuId = await resolveMenuId(client, merchantId, sourceItem);
           await client.query(
             `INSERT INTO order_items
               (order_pk, menu_id, source_item_id, grab_item_id, item_name, quantity,

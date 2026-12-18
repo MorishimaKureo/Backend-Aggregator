@@ -1,0 +1,3544 @@
+{
+  "orders": [
+    {
+      "orderID": "GRAB-400000-857",
+      "shortOrderNumber": "GF-857",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-01T02:00:00.000Z",
+      "submitTime": "2026-12-01T02:02:00.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-05-0000",
+          "name": "Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-0000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-08-0000",
+          "name": "Chocolate Milk",
+          "quantity": 1,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 68000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 73000,
+        "total": 73000
+      }
+    },
+    {
+      "orderID": "GRAB-951000-434",
+      "shortOrderNumber": "GF-434",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-01T02:59:11.000Z",
+      "submitTime": "2026-12-01T03:01:11.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-05-1000",
+          "name": "Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-11-1000",
+          "name": "Coffee Americano",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 50000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 55000,
+        "total": 55000
+      }
+    },
+    {
+      "orderID": "GRAB-502000-658",
+      "shortOrderNumber": "GF-658",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-01T03:58:22.000Z",
+      "submitTime": "2026-12-01T04:00:22.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-01-2000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 20000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 25000,
+        "total": 25000
+      }
+    },
+    {
+      "orderID": "GRAB-053000-759",
+      "shortOrderNumber": "GF-759",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-01T04:57:33.000Z",
+      "submitTime": "2026-12-01T04:59:33.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-07-3000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 30000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 35000,
+        "total": 35000
+      }
+    },
+    {
+      "orderID": "GRAB-604000-998",
+      "shortOrderNumber": "GF-998",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-01T05:56:44.000Z",
+      "submitTime": "2026-12-01T05:58:44.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-02-4000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-03-4000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-04-4000",
+          "name": "Caramel Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 90000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 100000,
+        "total": 100000
+      }
+    },
+    {
+      "orderID": "GRAB-155000-763",
+      "shortOrderNumber": "GF-763",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-01T06:55:55.000Z",
+      "submitTime": "2026-12-01T06:57:55.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-11-5000",
+          "name": "Coffee Americano",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 20000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 30000,
+        "total": 30000
+      }
+    },
+    {
+      "orderID": "GRAB-706000-167",
+      "shortOrderNumber": "GF-167",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-01T07:55:06.000Z",
+      "submitTime": "2026-12-01T07:57:06.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-01-6000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 40000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 45000,
+        "total": 45000
+      }
+    },
+    {
+      "orderID": "GRAB-257000-988",
+      "shortOrderNumber": "GF-988",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-01T08:54:17.000Z",
+      "submitTime": "2026-12-01T08:56:17.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-05-7000",
+          "name": "Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-09-7000",
+          "name": "Brown Sugar Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-01-7000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 100000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 105000,
+        "total": 105000
+      }
+    },
+    {
+      "orderID": "GRAB-808000-698",
+      "shortOrderNumber": "GF-698",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-01T09:53:28.000Z",
+      "submitTime": "2026-12-01T09:55:28.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-05-8000",
+          "name": "Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-8000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-01-8000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 55000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 65000,
+        "total": 65000
+      }
+    },
+    {
+      "orderID": "GRAB-359000-151",
+      "shortOrderNumber": "GF-151",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-01T10:52:39.000Z",
+      "submitTime": "2026-12-01T10:54:39.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-10-9000",
+          "name": "Cappuccino Cincau",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 20000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 30000,
+        "total": 30000
+      }
+    },
+    {
+      "orderID": "GRAB-910000-432",
+      "shortOrderNumber": "GF-432",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-01T11:51:50.000Z",
+      "submitTime": "2026-12-01T11:53:50.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-01-0000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 40000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 45000,
+        "total": 45000
+      }
+    },
+    {
+      "orderID": "GRAB-461000-519",
+      "shortOrderNumber": "GF-519",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-01T12:51:01.000Z",
+      "submitTime": "2026-12-01T12:53:01.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-01-1000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-07-1000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 70000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 75000,
+        "total": 75000
+      }
+    },
+    {
+      "orderID": "GRAB-800000-288",
+      "shortOrderNumber": "GF-288",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-02T02:00:00.000Z",
+      "submitTime": "2026-12-02T02:02:00.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-11-0000",
+          "name": "Coffee Americano",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-06-0000",
+          "name": "Matcha Latte",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-09-0000",
+          "name": "Brown Sugar Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 86000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 91000,
+        "total": 91000
+      }
+    },
+    {
+      "orderID": "GRAB-351000-884",
+      "shortOrderNumber": "GF-884",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-02T02:59:11.000Z",
+      "submitTime": "2026-12-02T03:01:11.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-10-1000",
+          "name": "Cappuccino Cincau",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-1000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-06-1000",
+          "name": "Matcha Latte",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 66000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 71000,
+        "total": 71000
+      }
+    },
+    {
+      "orderID": "GRAB-902000-579",
+      "shortOrderNumber": "GF-579",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-02T03:58:22.000Z",
+      "submitTime": "2026-12-02T04:00:22.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-11-2000",
+          "name": "Coffee Americano",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-04-2000",
+          "name": "Caramel Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 35000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 45000,
+        "total": 45000
+      }
+    },
+    {
+      "orderID": "GRAB-453000-469",
+      "shortOrderNumber": "GF-469",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-02T04:57:33.000Z",
+      "submitTime": "2026-12-02T04:59:33.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-11-3000",
+          "name": "Coffee Americano",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 20000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 30000,
+        "total": 30000
+      }
+    },
+    {
+      "orderID": "GRAB-004000-819",
+      "shortOrderNumber": "GF-819",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-02T05:56:44.000Z",
+      "submitTime": "2026-12-02T05:58:44.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-09-4000",
+          "name": "Brown Sugar Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-07-4000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 30000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 35000,
+        "total": 35000
+      }
+    },
+    {
+      "orderID": "GRAB-555000-395",
+      "shortOrderNumber": "GF-395",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-02T06:55:55.000Z",
+      "submitTime": "2026-12-02T06:57:55.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-04-5000",
+          "name": "Caramel Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-08-5000",
+          "name": "Chocolate Milk",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 51000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 61000,
+        "total": 61000
+      }
+    },
+    {
+      "orderID": "GRAB-106000-615",
+      "shortOrderNumber": "GF-615",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-02T07:55:06.000Z",
+      "submitTime": "2026-12-02T07:57:06.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-08-6000",
+          "name": "Chocolate Milk",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 36000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 46000,
+        "total": 46000
+      }
+    },
+    {
+      "orderID": "GRAB-657000-518",
+      "shortOrderNumber": "GF-518",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-02T08:54:17.000Z",
+      "submitTime": "2026-12-02T08:56:17.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-01-7000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-03-7000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-11-7000",
+          "name": "Coffee Americano",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 100000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 110000,
+        "total": 110000
+      }
+    },
+    {
+      "orderID": "GRAB-208000-107",
+      "shortOrderNumber": "GF-107",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-02T09:53:28.000Z",
+      "submitTime": "2026-12-02T09:55:28.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-03-8000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-11-8000",
+          "name": "Coffee Americano",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 50000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 55000,
+        "total": 55000
+      }
+    },
+    {
+      "orderID": "GRAB-759000-713",
+      "shortOrderNumber": "GF-713",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-02T10:52:39.000Z",
+      "submitTime": "2026-12-02T10:54:39.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-07-9000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 15000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 25000,
+        "total": 25000
+      }
+    },
+    {
+      "orderID": "GRAB-310000-454",
+      "shortOrderNumber": "GF-454",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-02T11:51:50.000Z",
+      "submitTime": "2026-12-02T11:53:50.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-06-0000",
+          "name": "Matcha Latte",
+          "quantity": 1,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-01-0000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-07-0000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 68000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 73000,
+        "total": 73000
+      }
+    },
+    {
+      "orderID": "GRAB-861000-313",
+      "shortOrderNumber": "GF-313",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-02T12:51:01.000Z",
+      "submitTime": "2026-12-02T12:53:01.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-10-1000",
+          "name": "Cappuccino Cincau",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-05-1000",
+          "name": "Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-07-1000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 50000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 55000,
+        "total": 55000
+      }
+    },
+    {
+      "orderID": "GRAB-200000-161",
+      "shortOrderNumber": "GF-161",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-03T02:00:00.000Z",
+      "submitTime": "2026-12-03T02:02:00.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-07-0000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-0000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-08-0000",
+          "name": "Chocolate Milk",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 91000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 101000,
+        "total": 101000
+      }
+    },
+    {
+      "orderID": "GRAB-751000-484",
+      "shortOrderNumber": "GF-484",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-03T02:59:11.000Z",
+      "submitTime": "2026-12-03T03:01:11.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-10-1000",
+          "name": "Cappuccino Cincau",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-03-1000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-11-1000",
+          "name": "Coffee Americano",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 40000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 45000,
+        "total": 45000
+      }
+    },
+    {
+      "orderID": "GRAB-302000-440",
+      "shortOrderNumber": "GF-440",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-03T03:58:22.000Z",
+      "submitTime": "2026-12-03T04:00:22.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-06-2000",
+          "name": "Matcha Latte",
+          "quantity": 1,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-2000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 58000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 63000,
+        "total": 63000
+      }
+    },
+    {
+      "orderID": "GRAB-853000-902",
+      "shortOrderNumber": "GF-902",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-03T04:57:33.000Z",
+      "submitTime": "2026-12-03T04:59:33.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-08-3000",
+          "name": "Chocolate Milk",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-04-3000",
+          "name": "Caramel Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 51000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 56000,
+        "total": 56000
+      }
+    },
+    {
+      "orderID": "GRAB-404000-321",
+      "shortOrderNumber": "GF-321",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-03T05:56:44.000Z",
+      "submitTime": "2026-12-03T05:58:44.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-06-4000",
+          "name": "Matcha Latte",
+          "quantity": 1,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-10-4000",
+          "name": "Cappuccino Cincau",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-08-4000",
+          "name": "Chocolate Milk",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 64000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 69000,
+        "total": 69000
+      }
+    },
+    {
+      "orderID": "GRAB-955000-253",
+      "shortOrderNumber": "GF-253",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-03T06:55:55.000Z",
+      "submitTime": "2026-12-03T06:57:55.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-11-5000",
+          "name": "Coffee Americano",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 20000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 25000,
+        "total": 25000
+      }
+    },
+    {
+      "orderID": "GRAB-506000-567",
+      "shortOrderNumber": "GF-567",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-03T07:55:06.000Z",
+      "submitTime": "2026-12-03T07:57:06.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-03-6000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-6000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-10-6000",
+          "name": "Cappuccino Cincau",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 70000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 75000,
+        "total": 75000
+      }
+    },
+    {
+      "orderID": "GRAB-057000-787",
+      "shortOrderNumber": "GF-787",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-03T08:54:17.000Z",
+      "submitTime": "2026-12-03T08:56:17.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-07-7000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 30000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 40000,
+        "total": 40000
+      }
+    },
+    {
+      "orderID": "GRAB-608000-835",
+      "shortOrderNumber": "GF-835",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-03T09:53:28.000Z",
+      "submitTime": "2026-12-03T09:55:28.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-07-8000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-8000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-05-8000",
+          "name": "Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 50000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 60000,
+        "total": 60000
+      }
+    },
+    {
+      "orderID": "GRAB-159000-394",
+      "shortOrderNumber": "GF-394",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-03T10:52:39.000Z",
+      "submitTime": "2026-12-03T10:54:39.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-10-9000",
+          "name": "Cappuccino Cincau",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-07-9000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 50000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 55000,
+        "total": 55000
+      }
+    },
+    {
+      "orderID": "GRAB-710000-395",
+      "shortOrderNumber": "GF-395",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-03T11:51:50.000Z",
+      "submitTime": "2026-12-03T11:53:50.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-09-0000",
+          "name": "Brown Sugar Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-01-0000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 55000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 65000,
+        "total": 65000
+      }
+    },
+    {
+      "orderID": "GRAB-261000-774",
+      "shortOrderNumber": "GF-774",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-03T12:51:01.000Z",
+      "submitTime": "2026-12-03T12:53:01.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-02-1000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 20000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 25000,
+        "total": 25000
+      }
+    },
+    {
+      "orderID": "GRAB-600000-425",
+      "shortOrderNumber": "GF-425",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-04T02:00:00.000Z",
+      "submitTime": "2026-12-04T02:02:00.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-03-0000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-01-0000",
+          "name": "Caramel Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-08-0000",
+          "name": "Chocolate Milk",
+          "quantity": 1,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 58000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 68000,
+        "total": 68000
+      }
+    },
+    {
+      "orderID": "GRAB-151000-714",
+      "shortOrderNumber": "GF-714",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-04T02:59:11.000Z",
+      "submitTime": "2026-12-04T03:01:11.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-11-1000",
+          "name": "Coffee Americano",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-07-1000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 25000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 30000,
+        "total": 30000
+      }
+    },
+    {
+      "orderID": "GRAB-702000-837",
+      "shortOrderNumber": "GF-837",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-04T03:58:22.000Z",
+      "submitTime": "2026-12-04T04:00:22.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-03-2000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 40000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 50000,
+        "total": 50000
+      }
+    },
+    {
+      "orderID": "GRAB-253000-580",
+      "shortOrderNumber": "GF-580",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-04T04:57:33.000Z",
+      "submitTime": "2026-12-04T04:59:33.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-05-3000",
+          "name": "Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-3000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 50000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 60000,
+        "total": 60000
+      }
+    },
+    {
+      "orderID": "GRAB-804000-198",
+      "shortOrderNumber": "GF-198",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-04T05:56:44.000Z",
+      "submitTime": "2026-12-04T05:58:44.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-08-4000",
+          "name": "Chocolate Milk",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-09-4000",
+          "name": "Brown Sugar Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-10-4000",
+          "name": "Cappuccino Cincau",
+          "quantity": 2,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 71000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 76000,
+        "total": 76000
+      }
+    },
+    {
+      "orderID": "GRAB-355000-770",
+      "shortOrderNumber": "GF-770",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-04T06:55:55.000Z",
+      "submitTime": "2026-12-04T06:57:55.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-11-5000",
+          "name": "Coffee Americano",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-03-5000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 50000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 55000,
+        "total": 55000
+      }
+    },
+    {
+      "orderID": "GRAB-906000-631",
+      "shortOrderNumber": "GF-631",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-04T07:55:06.000Z",
+      "submitTime": "2026-12-04T07:57:06.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-05-6000",
+          "name": "Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-03-6000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 50000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 55000,
+        "total": 55000
+      }
+    },
+    {
+      "orderID": "GRAB-457000-374",
+      "shortOrderNumber": "GF-374",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-04T08:54:17.000Z",
+      "submitTime": "2026-12-04T08:56:17.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-06-7000",
+          "name": "Matcha Latte",
+          "quantity": 1,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-7000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 38000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 43000,
+        "total": 43000
+      }
+    },
+    {
+      "orderID": "GRAB-008000-537",
+      "shortOrderNumber": "GF-537",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-04T09:53:28.000Z",
+      "submitTime": "2026-12-04T09:55:28.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-03-8000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-02-8000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-11-8000",
+          "name": "Coffee Americano",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 70000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 80000,
+        "total": 80000
+      }
+    },
+    {
+      "orderID": "GRAB-559000-306",
+      "shortOrderNumber": "GF-306",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-04T10:52:39.000Z",
+      "submitTime": "2026-12-04T10:54:39.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-03-9000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 40000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 50000,
+        "total": 50000
+      }
+    },
+    {
+      "orderID": "GRAB-110000-450",
+      "shortOrderNumber": "GF-450",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-04T11:51:50.000Z",
+      "submitTime": "2026-12-04T11:53:50.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-06-0000",
+          "name": "Matcha Latte",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-05-0000",
+          "name": "Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 51000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 61000,
+        "total": 61000
+      }
+    },
+    {
+      "orderID": "GRAB-661000-770",
+      "shortOrderNumber": "GF-770",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-04T12:51:01.000Z",
+      "submitTime": "2026-12-04T12:53:01.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-05-1000",
+          "name": "Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-06-1000",
+          "name": "Matcha Latte",
+          "quantity": 1,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 48000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 58000,
+        "total": 58000
+      }
+    },
+    {
+      "orderID": "GRAB-000000-173",
+      "shortOrderNumber": "GF-173",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-05T02:00:00.000Z",
+      "submitTime": "2026-12-05T02:02:00.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-02-0000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-04-0000",
+          "name": "Caramel Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-07-0000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 70000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 75000,
+        "total": 75000
+      }
+    },
+    {
+      "orderID": "GRAB-551000-533",
+      "shortOrderNumber": "GF-533",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-05T02:59:11.000Z",
+      "submitTime": "2026-12-05T03:01:11.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-11-1000",
+          "name": "Coffee Americano",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 10000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 15000,
+        "total": 15000
+      }
+    },
+    {
+      "orderID": "GRAB-102000-102",
+      "shortOrderNumber": "GF-102",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "GOPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-05T03:58:22.000Z",
+      "submitTime": "2026-12-05T04:00:22.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-03-2000",
+          "name": "Brown Sugar Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "No sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-06-2000",
+          "name": "Matcha Latte",
+          "quantity": 1,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 38000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 48000,
+        "total": 48000
+      }
+    },
+    {
+      "orderID": "GRAB-653000-305",
+      "shortOrderNumber": "GF-305",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-05T04:57:33.000Z",
+      "submitTime": "2026-12-05T04:59:33.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-05-3000",
+          "name": "Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (50%), normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-06-3000",
+          "name": "Matcha Latte",
+          "quantity": 2,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 51000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 61000,
+        "total": 61000
+      }
+    },
+    {
+      "orderID": "GRAB-204000-570",
+      "shortOrderNumber": "GF-570",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-05T05:56:44.000Z",
+      "submitTime": "2026-12-05T05:58:44.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-04-4000",
+          "name": "Caramel Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 30000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 35000,
+        "total": 35000
+      }
+    },
+    {
+      "orderID": "GRAB-755000-174",
+      "shortOrderNumber": "GF-174",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-05T06:55:55.000Z",
+      "submitTime": "2026-12-05T06:57:55.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-04-5000",
+          "name": "Caramel Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-07-5000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-3",
+          "grabItemID": "IDGFSTI-MN-06-5000",
+          "name": "Matcha Latte",
+          "quantity": 1,
+          "price": 18000,
+          "tax": 0,
+          "specifications": "Hot / Hangat (tanpa es)",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 63000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 68000,
+        "total": 68000
+      }
+    },
+    {
+      "orderID": "GRAB-306000-665",
+      "shortOrderNumber": "GF-665",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "CASH",
+      "cutlery": false,
+      "orderTime": "2026-12-05T07:55:06.000Z",
+      "submitTime": "2026-12-05T07:57:06.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-05-6000",
+          "name": "Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 30000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 35000,
+        "total": 35000
+      }
+    },
+    {
+      "orderID": "GRAB-857000-181",
+      "shortOrderNumber": "GF-181",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-05T08:54:17.000Z",
+      "submitTime": "2026-12-05T08:56:17.000Z",
+      "orderState": "ACCEPTED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-09-7000",
+          "name": "Brown Sugar Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-11-7000",
+          "name": "Coffee Americano",
+          "quantity": 1,
+          "price": 10000,
+          "tax": 0,
+          "specifications": "Extra shot espresso, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 40000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 45000,
+        "total": 45000
+      }
+    },
+    {
+      "orderID": "GRAB-408000-398",
+      "shortOrderNumber": "GF-398",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-05T09:53:28.000Z",
+      "submitTime": "2026-12-05T09:55:28.000Z",
+      "orderState": "DELIVERED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-02-8000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 1,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-04-8000",
+          "name": "Caramel Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Extra sweet, less ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 50000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 60000,
+        "total": 60000
+      }
+    },
+    {
+      "orderID": "GRAB-959000-541",
+      "shortOrderNumber": "GF-541",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-05T10:52:39.000Z",
+      "submitTime": "2026-12-05T10:54:39.000Z",
+      "orderState": "PROCESSING",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-04-9000",
+          "name": "Caramel Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 15000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 0,
+        "eaterPayment": 25000,
+        "total": 25000
+      }
+    },
+    {
+      "orderID": "GRAB-510000-613",
+      "shortOrderNumber": "GF-613",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "OVO",
+      "cutlery": false,
+      "orderTime": "2026-12-05T11:51:50.000Z",
+      "submitTime": "2026-12-05T11:53:50.000Z",
+      "orderState": "READY_FOR_COLLECTION",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-02-0000",
+          "name": "Butterscotch Matcha Latte",
+          "quantity": 2,
+          "price": 20000,
+          "tax": 0,
+          "specifications": "Normal sugar, normal ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        },
+        {
+          "id": "item-2",
+          "grabItemID": "IDGFSTI-MN-07-0000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 1,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less sugar (25%), extra ice",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 55000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 60000,
+        "total": 60000
+      }
+    },
+    {
+      "orderID": "GRAB-061000-585",
+      "shortOrderNumber": "GF-585",
+      "merchantID": "TABUH-NGOPI-001",
+      "partnerMerchantID": "PARTNER-TN-01",
+      "paymentType": "SHOPEEPAY",
+      "cutlery": false,
+      "orderTime": "2026-12-05T12:51:01.000Z",
+      "submitTime": "2026-12-05T12:53:01.000Z",
+      "orderState": "CANCELLED",
+      "currency": {
+        "code": "IDR",
+        "symbol": "Rp",
+        "exponent": 0
+      },
+      "featureFlags": {
+        "orderAcceptedType": "AUTO",
+        "orderType": "DeliveredByGrab",
+        "isMexEditOrder": false
+      },
+      "items": [
+        {
+          "id": "item-1",
+          "grabItemID": "IDGFSTI-MN-07-1000",
+          "name": "Butterscotch Coffee Latte",
+          "quantity": 2,
+          "price": 15000,
+          "tax": 0,
+          "specifications": "Less ice, normal sugar",
+          "outOfStockInstruction": {
+            "title": "Batalkan item jika habis",
+            "instructionType": "CANCEL_ITEM"
+          },
+          "modifiers": []
+        }
+      ],
+      "price": {
+        "subtotal": 30000,
+        "tax": 0,
+        "deliveryFee": 10000,
+        "merchantFundPromo": 5000,
+        "eaterPayment": 35000,
+        "total": 35000
+      }
+    }
+  ]
+}
