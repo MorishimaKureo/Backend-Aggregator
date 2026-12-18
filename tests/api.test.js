@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { createApp } from '../src/app.js';
 import { GrabFoodClient } from '../src/services/grabFoodClient.js';
+import { AIServiceClient } from '../src/services/aiServiceClient.js';
 import { signOwnerToken } from '../src/services/jwt.js';
 
 const sampleOrders = [
@@ -35,12 +36,13 @@ const sampleOrders = [
   },
 ];
 
-async function withServer(grabClient, run) {
+async function withServer(grabClient, run, appOptions = {}) {
   const server = createServer(createApp({
     grabClient,
     ownerUsername: 'owner',
     ownerPassword: 'owner-password',
     jwtSecret: 'test-jwt-secret',
+    ...appOptions,
   }));
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const address = server.address();
@@ -239,7 +241,7 @@ test('only the configured owner can log in and access owner endpoints', async ()
   });
 });
 
-test('chat sessions require customer identity and accept messages without owner auth', async () => {
+test('chat sessions validate customer identity and accept messages without owner auth', async () => {
   await withServer(fakeGrabClient(), async (baseUrl) => {
     const invalid = await fetch(`${baseUrl}/api/chat/sessions`, {
       method: 'POST',
@@ -276,4 +278,115 @@ test('chat sessions require customer identity and accept messages without owner 
     assert.equal(messageBody.data.senderRole, 'CUSTOMER');
     assert.equal(messageBody.data.messageText, 'Apa menu hari ini?');
   });
+});
+
+test('chat sessions can be created for anonymous frontend visitors', async () => {
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/chat/sessions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ visitorId: 'frontend-visitor-123' }),
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 201);
+    assert.equal(body.data.customerId, null);
+    assert.equal(body.data.visitorId, 'frontend-visitor-123');
+  });
+});
+
+test('chat messages use the AI service and return its reply', async () => {
+  const calls = [];
+  const aiClient = new AIServiceClient({
+    baseUrl: 'http://ai.test/',
+    fetchImpl: async (url, options) => {
+      calls.push({ url, options });
+      const { session_id: sessionId } = JSON.parse(options.body);
+      return Response.json({
+        session_id: sessionId,
+        intent: 'tanya_produk',
+        confidence: 0.91,
+        reply: 'Es Kopi Susu tersedia.',
+        escalated: false,
+        order_info: null,
+      });
+    },
+  });
+
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const created = await fetch(`${baseUrl}/api/chat/sessions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ visitorId: 'frontend-visitor-123' }),
+    });
+    const sessionBody = await created.json();
+    const sessionId = sessionBody.data.chatSessionId;
+
+    const response = await fetch(`${baseUrl}/api/chat/sessions/${sessionId}/messages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messageText: 'Ada menu kopi?' }),
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 201);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, 'http://ai.test/chat');
+    assert.deepEqual(JSON.parse(calls[0].options.body), {
+      session_id: sessionId,
+      visitor_id: 'frontend-visitor-123',
+      session_type: 'customer',
+      message: 'Ada menu kopi?',
+    });
+    assert.equal(body.data.reply, 'Es Kopi Susu tersedia.');
+    assert.equal(body.data.intent, 'tanya_produk');
+    assert.equal(body.data.degraded, false);
+
+    const tooLong = await fetch(`${baseUrl}/api/chat/sessions/${sessionId}/messages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messageText: 'a'.repeat(1001) }),
+    });
+    assert.equal(tooLong.status, 400);
+    assert.equal(calls.length, 1);
+  }, { aiClient });
+});
+
+test('chat endpoint forwards graceful AI fallback replies', async () => {
+  const aiClient = new AIServiceClient({
+    baseUrl: 'http://ai.test',
+    fetchImpl: async (_url, options) => {
+      const { session_id: sessionId } = JSON.parse(options.body);
+      return Response.json({
+        session_id: sessionId,
+        intent: 'tanya_produk',
+        confidence: 0.91,
+        reply: 'Coba beberapa saat lagi ya.',
+        escalated: false,
+        order_info: null,
+      }, { status: 503 });
+    },
+  });
+
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const created = await fetch(`${baseUrl}/api/chat/sessions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ visitorId: 'frontend-visitor-123' }),
+    });
+    const { data: session } = await created.json();
+    const response = await fetch(
+      `${baseUrl}/api/chat/sessions/${session.chatSessionId}/messages`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messageText: 'Ada menu kopi?' }),
+      },
+    );
+    const body = await response.json();
+
+    assert.equal(response.status, 201);
+    assert.equal(body.data.reply, 'Coba beberapa saat lagi ya.');
+    assert.equal(body.data.degraded, true);
+  }, { aiClient });
 });

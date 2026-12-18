@@ -5,10 +5,12 @@ import { createOrderRouter } from './routes/orders.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createChatRouter } from './routes/chat.js';
 import { requireOwner } from './middleware/requireOwner.js';
+import { AIServiceClient } from './services/aiServiceClient.js';
 
 export function createApp({
   grabClient = new GrabFoodClient(),
   orderRepository = createOrderRepository(),
+  aiClient = process.env.AI_SERVICE_URL ? new AIServiceClient() : null,
   ownerUsername = process.env.OWNER_USERNAME,
   ownerPassword = process.env.OWNER_PASSWORD,
   jwtSecret = process.env.JWT_SECRET,
@@ -42,7 +44,7 @@ export function createApp({
   });
 
   app.use('/api', createAuthRouter({ ownerUsername, ownerPassword, jwtSecret }));
-  app.use('/api', createChatRouter({ chatRepository: orderRepository }));
+  app.use('/api', createChatRouter({ chatRepository: orderRepository, aiClient }));
   app.use('/api', requireOwner(jwtSecret), createOrderRouter({ grabClient, orderRepository }));
 
   app.use((req, res) => {

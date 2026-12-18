@@ -4,14 +4,14 @@ Backend REST API untuk menyajikan pesanan GrabFood yang telah dinormalisasi agar
 
 ## Menjalankan server
 
-Salin `.env.example` menjadi `.env`, lalu isi kredensial client, URL API GrabFood, dan `DATABASE_URL` PostgreSQL. Pastikan database dan Dummy API tersedia, lalu jalankan:
+Salin `.env.example` menjadi `.env`, lalu isi kredensial client, URL API GrabFood, dan `DATABASE_URL` PostgreSQL. Jalankan layanan AI dari [Iqfaqy/ai-sevice](https://github.com/Iqfaqy/ai-sevice) pada `AI_SERVICE_URL` (default `http://localhost:8000`). Konfigurasikan layanan AI dengan database PostgreSQL yang sama melalui `DATABASE_URL` agar sesi, menu, dan status pesanan dapat dibagikan. Pastikan database, layanan AI, dan Dummy API tersedia, lalu jalankan:
 
 ```bash
 npm install
 npm start
 ```
 
-Server berjalan pada port `3000` secara default. `PORT`, `GRAB_API`, `CLIENT_ID`, `CLIENT_SECRET`, `SCOPE`, dan `DATABASE_URL` dapat diatur melalui `.env`. Ketika terhubung ke PostgreSQL, backend membuat tabel `merchants`, `menu_items`, `customers`, `orders`, `order_items`, `chat_sessions`, `chat_messages`, dan `order_status_history` secara otomatis. Menu dan pesanan disimpan ke tabel relasional tersebut. Jika `DATABASE_URL` tidak diatur, backend memakai penyimpanan memori lokal yang tidak bertahan setelah restart. Nilai `FRONTEND_ORIGIN` membatasi origin frontend yang diizinkan untuk permintaan lintas origin; frontend satu origin tidak memerlukan konfigurasi CORS.
+Server berjalan pada port `3000` secara default. `PORT`, `GRAB_API`, `CLIENT_ID`, `CLIENT_SECRET`, `SCOPE`, `AI_SERVICE_URL`, dan `DATABASE_URL` dapat diatur melalui `.env`. Ketika terhubung ke PostgreSQL, backend membuat tabel `merchants`, `menu_items`, `customers`, `orders`, `order_items`, `chat_sessions`, `chat_messages`, dan `order_status_history` secara otomatis. Menu dan pesanan disimpan ke tabel relasional tersebut. Jika `DATABASE_URL` tidak diatur, backend memakai penyimpanan memori lokal yang tidak bertahan setelah restart. Nilai `FRONTEND_ORIGIN` membatasi origin frontend yang diizinkan untuk permintaan lintas origin; frontend satu origin tidak memerlukan konfigurasi CORS.
 
 Atur `OWNER_USERNAME`, `OWNER_PASSWORD`, dan `JWT_SECRET` sebelum menjalankan API. Kredensial owner berasal dari konfigurasi server (tidak ada endpoint registrasi owner); gunakan password dan secret acak yang kuat. Endpoint operasional dashboard dan GrabFood memerlukan JWT owner. Token login berlaku selama 8 jam. Kode merchant opsional dapat diatur melalui `MERCHANT_CODE`, `PARTNER_MERCHANT_CODE`, `MERCHANT_NAME`, dan `MERCHANT_DESCRIPTION`.
 
@@ -41,7 +41,7 @@ Semua endpoint mengembalikan JSON kecuali `GET /`.
 | `POST` | `/api/orders/simulate` | Membuat pesanan GrabFood simulasi (Bearer owner) |
 | `PATCH` | `/api/orders/:id/status` | Memperbarui status pesanan (Bearer owner) |
 | `POST` | `/api/chat/sessions` | Membuat sesi chat pelanggan dengan nama dan nomor telepon |
-| `POST` | `/api/chat/sessions/:sessionId/messages` | Menyimpan pesan pelanggan pada sesi chat |
+| `POST` | `/api/chat/sessions/:sessionId/messages` | Mengirim pesan pelanggan ke AI Service dan menerima balasan chatbot |
 
 Login owner:
 
@@ -52,7 +52,7 @@ Content-Type: application/json
 {"username":"owner","password":"<OWNER_PASSWORD>"}
 ```
 
-Kirim token pada request ke endpoint owner menggunakan header `Authorization: Bearer <token>`. Endpoint chat publik menerima identitas sebelum sesi dibuat:
+Kirim token pada request ke endpoint owner menggunakan header `Authorization: Bearer <token>`. Endpoint chat publik menerima identitas pelanggan atau ID pengunjung anonim sebelum sesi dibuat:
 
 ```http
 POST /api/chat/sessions
@@ -61,7 +61,7 @@ Content-Type: application/json
 {"name":"Nama pelanggan","phone":"+628123456789"}
 ```
 
-Sesi dan pesan pelanggan disimpan di `chat_sessions` dan `chat_messages`. Endpoint tersebut belum memanggil layanan AI; integrasi AI dapat menggunakan pesan dan riwayat sesi pada tahap berikutnya.
+Pengunjung anonim dapat membuat sesi dengan `{"visitorId":"<id-pengunjung>"}`. Endpoint pesan meneruskan teks (maksimal 1000 karakter) ke `POST /chat` pada AI Service. Respons mencakup data pesan pelanggan serta `reply`, `intent`, `confidence`, `escalated`, dan `orderInfo`. AI Service menyimpan percakapan dan menggunakan sesi chat yang sama; saat backend memakai penyimpanan memori, backend juga menyimpan pesan dan balasan bot secara lokal. Jika `AI_SERVICE_URL` tidak diatur, endpoint tetap menyimpan pesan pelanggan seperti sebelumnya tanpa balasan AI.
 
 Filter daftar pesanan: `platform=GrabFood`, `status=ACCEPTED` (alias `state`), `search=<teks>`, `page=1`, dan `pageSize=25` (maksimum 100). Contoh:
 

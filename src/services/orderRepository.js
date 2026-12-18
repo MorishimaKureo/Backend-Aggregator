@@ -1,5 +1,6 @@
 export class MemoryOrderRepository {
   constructor() {
+    this.hasSharedDatabase = false;
     this.orders = new Map();
     this.menuItems = new Map();
     this.customers = new Map();
@@ -32,21 +33,24 @@ export class MemoryOrderRepository {
     }
   }
 
-  async startChatSession({ name, phone }) {
-    let customer = this.customers.get(phone);
-    if (!customer) {
-      customer = { customerId: this.nextCustomerId++, customerName: name, phone };
-      this.customers.set(phone, customer);
-    } else {
-      customer.customerName = name;
+  async startChatSession({ name, phone, visitorId }) {
+    let customer = null;
+    if (name && phone) {
+      customer = this.customers.get(phone);
+      if (!customer) {
+        customer = { customerId: this.nextCustomerId++, customerName: name, phone };
+        this.customers.set(phone, customer);
+      } else {
+        customer.customerName = name;
+      }
     }
 
     const now = new Date().toISOString();
     const session = {
       chatSessionId: this.nextChatSessionId++,
       sessionType: 'CUSTOMER',
-      customerId: customer.customerId,
-      visitorId: null,
+      customerId: customer?.customerId ?? null,
+      visitorId: visitorId ?? null,
       startedAt: now,
       lastActivityAt: now,
       endedAt: null,
@@ -56,14 +60,19 @@ export class MemoryOrderRepository {
     return session;
   }
 
-  async addChatMessage(chatSessionId, messageText) {
+  async getActiveChatSession(chatSessionId) {
+    const session = this.chatSessions.get(Number(chatSessionId));
+    return session?.sessionStatus === 'ACTIVE' ? session : null;
+  }
+
+  async addChatMessage(chatSessionId, messageText, senderRole = 'CUSTOMER') {
     const session = this.chatSessions.get(Number(chatSessionId));
     if (!session || session.sessionStatus !== 'ACTIVE') return null;
 
     const message = {
       messageId: this.nextMessageId++,
       chatSessionId: session.chatSessionId,
-      senderRole: 'CUSTOMER',
+      senderRole,
       messageText,
       createdAt: new Date().toISOString(),
     };
@@ -77,6 +86,7 @@ export class PostgresOrderRepository {
   constructor(connectionString = process.env.DATABASE_URL) {
     if (!connectionString) throw new Error('DATABASE_URL harus diatur untuk PostgreSQL.');
     this.connectionString = connectionString;
+    this.hasSharedDatabase = true;
     this.pool = null;
     this.ready = null;
   }
@@ -272,24 +282,28 @@ export class PostgresOrderRepository {
     return [...orders.values()];
   }
 
-  async startChatSession({ name, phone }) {
+  async startChatSession({ name, phone, visitorId }) {
     await this.initialize();
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
-      const customer = await client.query(
-        `INSERT INTO customers (customer_name, phone)
-         VALUES ($1, $2)
-         ON CONFLICT (phone) DO UPDATE SET customer_name = EXCLUDED.customer_name
-         RETURNING customer_id`,
-        [name, phone],
-      );
+      let customerId = null;
+      if (name && phone) {
+        const customer = await client.query(
+          `INSERT INTO customers (customer_name, phone)
+           VALUES ($1, $2)
+           ON CONFLICT (phone) DO UPDATE SET customer_name = EXCLUDED.customer_name
+           RETURNING customer_id`,
+          [name, phone],
+        );
+        customerId = customer.rows[0].customer_id;
+      }
       const { rows } = await client.query(
-        `INSERT INTO chat_sessions (session_type, customer_id, session_status)
-         VALUES ('CUSTOMER', $1, 'ACTIVE')
+        `INSERT INTO chat_sessions (session_type, customer_id, visitor_id, session_status)
+         VALUES ('CUSTOMER', $1, $2, 'ACTIVE')
          RETURNING chat_session_id, session_type, customer_id, visitor_id,
                    started_at, last_activity_at, ended_at, session_status`,
-        [customer.rows[0].customer_id],
+        [customerId, visitorId ?? null],
       );
       await client.query('COMMIT');
       return mapChatSession(rows[0]);
@@ -301,14 +315,29 @@ export class PostgresOrderRepository {
     }
   }
 
-  async addChatMessage(chatSessionId, messageText) {
+  async getActiveChatSession(chatSessionId) {
+    await this.initialize();
+    const { rows } = await this.pool.query(
+      `SELECT chat_session_id, session_type, customer_id, visitor_id,
+              started_at, last_activity_at, ended_at, session_status
+       FROM chat_sessions
+       WHERE chat_session_id = $1 AND LOWER(session_status) = 'active'`,
+      [chatSessionId],
+    );
+    return rows[0] ? mapChatSession(rows[0]) : null;
+  }
+
+  async addChatMessage(chatSessionId, messageText, senderRole = 'CUSTOMER') {
+    if (!['CUSTOMER', 'ASSISTANT'].includes(senderRole)) {
+      throw new TypeError('Peran pengirim chat tidak valid.');
+    }
     await this.initialize();
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
       const session = await client.query(
         `UPDATE chat_sessions SET last_activity_at = now()
-         WHERE chat_session_id = $1 AND session_status = 'ACTIVE'
+         WHERE chat_session_id = $1 AND LOWER(session_status) = 'active'
          RETURNING chat_session_id`,
         [chatSessionId],
       );
@@ -318,9 +347,9 @@ export class PostgresOrderRepository {
       }
       const { rows } = await client.query(
         `INSERT INTO chat_messages (chat_session_id, sender_role, message_text)
-         VALUES ($1, 'CUSTOMER', $2)
+         VALUES ($1, $2, $3)
          RETURNING message_id, chat_session_id, sender_role, message_text, created_at`,
-        [chatSessionId, messageText],
+        [chatSessionId, senderRole, messageText],
       );
       await client.query('COMMIT');
       return mapChatMessage(rows[0]);
