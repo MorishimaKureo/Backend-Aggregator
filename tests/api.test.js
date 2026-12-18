@@ -186,6 +186,25 @@ test('order status is validated and forwarded to GrabFood', async () => {
   });
 });
 
+test('order simulation skips owner auth only in development mode', async () => {
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const simulated = await fetch(`${baseUrl}/api/orders/simulate`, {
+      method: 'POST',
+    });
+    assert.equal(simulated.status, 201);
+
+    const dashboard = await fetch(`${baseUrl}/api/dashboard`);
+    assert.equal(dashboard.status, 401);
+  }, { nodeEnv: 'development' });
+
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const simulated = await fetch(`${baseUrl}/api/orders/simulate`, {
+      method: 'POST',
+    });
+    assert.equal(simulated.status, 401);
+  }, { nodeEnv: 'production' });
+});
+
 test('GrabFood client requests and caches a server-side OAuth token', async () => {
   const calls = [];
   const client = new GrabFoodClient({
@@ -293,6 +312,29 @@ test('chat sessions can be created for anonymous frontend visitors', async () =>
     assert.equal(body.data.customerId, null);
     assert.equal(body.data.visitorId, 'frontend-visitor-123');
   });
+});
+
+test('database schema permission errors are explained to chat clients', async () => {
+  const orderRepository = {
+    startChatSession: async () => {
+      const error = new Error('permission denied for schema public');
+      error.code = '42501';
+      throw error;
+    },
+  };
+
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/chat/sessions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ visitorId: 'frontend-visitor-123' }),
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 503);
+    assert.equal(body.error, 'database_permission_denied');
+    assert.match(body.message, /izin CREATE pada schema public/);
+  }, { orderRepository });
 });
 
 test('chat messages use the AI service and return its reply', async () => {

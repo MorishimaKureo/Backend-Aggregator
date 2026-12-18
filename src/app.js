@@ -14,6 +14,7 @@ export function createApp({
   ownerUsername = process.env.OWNER_USERNAME,
   ownerPassword = process.env.OWNER_PASSWORD,
   jwtSecret = process.env.JWT_SECRET,
+  nodeEnv = process.env.NODE_ENV,
 } = {}) {
   const app = express();
   const allowedOrigin = process.env.FRONTEND_ORIGIN;
@@ -45,7 +46,9 @@ export function createApp({
 
   app.use('/api', createAuthRouter({ ownerUsername, ownerPassword, jwtSecret }));
   app.use('/api', createChatRouter({ chatRepository: orderRepository, aiClient }));
-  app.use('/api', requireOwner(jwtSecret), createOrderRouter({ grabClient, orderRepository }));
+  app.use('/api', requireOwner(jwtSecret, {
+    allowDevelopmentSimulation: nodeEnv === 'development',
+  }), createOrderRouter({ grabClient, orderRepository }));
 
   app.use((req, res) => {
     res.status(404).json({
@@ -56,6 +59,14 @@ export function createApp({
 
   app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);
+
+    if (error.code === '42501') {
+      console.error(error.message);
+      return res.status(503).json({
+        error: 'database_permission_denied',
+        message: 'Role database backend belum memiliki izin CREATE pada schema public. Minta pemilik database memberikan izin tersebut, lalu restart backend dan AI Service.',
+      });
+    }
 
     const status = Number.isInteger(error.status) ? error.status : 500;
     if (status >= 500) console.error(error.message);

@@ -1,7 +1,13 @@
 import { verifyOwnerToken } from '../services/jwt.js';
 
-export function requireOwner(secret) {
+export function requireOwner(secret, { allowDevelopmentSimulation = false } = {}) {
   return (req, res, next) => {
+    if (allowDevelopmentSimulation
+      && req.method === 'POST'
+      && req.path === '/orders/simulate') {
+      return next();
+    }
+
     const authorization = req.get('authorization') ?? '';
     const match = /^Bearer ([^\s]+)$/i.exec(authorization);
     const owner = match ? verifyOwnerToken(match[1], secret) : null;
