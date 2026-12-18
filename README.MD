@@ -1,5 +1,7 @@
 # Food Order Aggregator API
 
+[Validasi dan analisis pesanan simulasi](data-science/README.md) - jalankan `npm run test:data` dan `npm run analyze`.
+
 Backend REST API untuk menyajikan pesanan GrabFood yang telah dinormalisasi agar dapat digunakan dashboard frontend. Token OAuth untuk Dummy GrabFood API diminta oleh backend; `CLIENT_SECRET` tidak pernah dikirim ke browser.
 
 ## Menjalankan server

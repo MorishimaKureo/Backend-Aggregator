@@ -1,0 +1,61 @@
+{
+  "merchantID": "TABUH-NGOPI-001",
+  "partnerMerchantID": "PARTNER-TN-01",
+  "data": [
+    {
+      "id": "MN-01",
+      "name": "Caramel Matcha Latte",
+      "price": 20000
+    },
+    {
+      "id": "MN-02",
+      "name": "Butterscotch Matcha Latte",
+      "price": 20000
+    },
+    {
+      "id": "MN-03",
+      "name": "Brown Sugar Matcha Latte",
+      "price": 20000
+    },
+    {
+      "id": "MN-04",
+      "name": "Caramel Coffee Latte",
+      "price": 15000
+    },
+    {
+      "id": "MN-05",
+      "name": "Coffee Latte",
+      "price": 15000
+    },
+    {
+      "id": "MN-06",
+      "name": "Matcha Latte",
+      "price": 18000
+    },
+    {
+      "id": "MN-07",
+      "name": "Butterscotch Coffee Latte",
+      "price": 15000
+    },
+    {
+      "id": "MN-08",
+      "name": "Chocolate Milk",
+      "price": 18000
+    },
+    {
+      "id": "MN-09",
+      "name": "Brown Sugar Coffee Latte",
+      "price": 15000
+    },
+    {
+      "id": "MN-10",
+      "name": "Cappuccino Cincau",
+      "price": 10000
+    },
+    {
+      "id": "MN-11",
+      "name": "Coffee Americano",
+      "price": 10000
+    }
+  ]
+}
