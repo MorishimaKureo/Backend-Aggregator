@@ -39,6 +39,11 @@ yang ditemukan saat membandingkan harga dan katalog. Gunakan satu merchant per f
 
 Buka [cek-postgres.sql](sql/cek-postgres.sql) lewat Query Tool baru di database latihan
 PostgreSQL 18. Jalankan seluruh skrip. Skrip memakai tabel sementara dan mengakhiri
-transaksi dengan ROLLBACK. Sampel di SQL tetap sama meski isi folder data berubah.
+transaksi dengan ROLLBACK; jangan gunakan skrip ini untuk menyimpan data aplikasi.
+Definisi tabel permanen aplikasi berada di [migrations/001_initial_schema.sql](sql/migrations/001_initial_schema.sql).
+Jalankan `npm run db:migrate` dari root backend untuk menerapkannya. Migrasi dilacak
+di tabel `schema_migrations`; backend tidak membuat atau mengubah tabel secara otomatis
+saat menerima request. Skema permanen memakai kolom yang sama dengan kontrak analisis
+merchant, menu, pesanan, item, sesi chat, pesan, dan riwayat status.
 
 Muat katalog merchant sebelum menyimpan pesanan. Jika menuID tidak tersedia, simulator lama menyertakan kode menu dalam grabItemID. Backend memeriksa kecocokan nama dan kode pada katalog merchant tersebut. Periksa bahwa `menu_id` terisi dan `source_item_id` tetap menyimpan ID baris asli. Data lama tidak dimigrasikan otomatis.

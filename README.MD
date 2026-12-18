@@ -13,11 +13,18 @@ npm install
 npm start
 ```
 
-Server berjalan pada port `3000` secara default. `PORT`, `GRAB_API`, `CLIENT_ID`, `CLIENT_SECRET`, `SCOPE`, `AI_SERVICE_URL`, dan `DATABASE_URL` dapat diatur melalui `.env`. Ketika terhubung ke PostgreSQL, backend membuat tabel `merchants`, `menu_items`, `customers`, `orders`, `order_items`, `chat_sessions`, `chat_messages`, dan `order_status_history` secara otomatis. Menu dan pesanan disimpan ke tabel relasional tersebut. Jika `DATABASE_URL` tidak diatur, backend memakai penyimpanan memori lokal yang tidak bertahan setelah restart. Nilai `FRONTEND_ORIGIN` membatasi origin frontend yang diizinkan untuk permintaan lintas origin; frontend satu origin tidak memerlukan konfigurasi CORS.
+Server berjalan pada port `3000` secara default. `PORT`, `GRAB_API`, `CLIENT_ID`, `CLIENT_SECRET`, `SCOPE`, `AI_SERVICE_URL`, dan `DATABASE_URL` dapat diatur melalui `.env`. Sebelum menjalankan backend dengan PostgreSQL, terapkan migrasi:
+
+```bash
+npm run db:migrate
+npm start
+```
+
+Migrasi permanen berada di `data-science/sql/migrations/` dan dilacak pada tabel `schema_migrations`. Skemanya mengikuti kontrak analisis data untuk `merchants`, `menu_items`, `customers`, `orders`, `order_items`, `chat_sessions`, `chat_messages`, dan `order_status_history`. Backend memeriksa tabel saat pertama kali mengakses database dan memberikan error jika migrasi belum diterapkan; ia tidak membuat atau mengubah skema ketika memproses request. Jika `DATABASE_URL` tidak diatur, backend memakai penyimpanan memori lokal yang tidak bertahan setelah restart. Nilai `FRONTEND_ORIGIN` membatasi origin frontend yang diizinkan untuk permintaan lintas origin; frontend satu origin tidak memerlukan konfigurasi CORS.
 
 Atur `NODE_ENV=development` untuk membuka `POST /api/orders/simulate` tanpa Bearer token selama pengembangan. Endpoint owner lainnya tetap memerlukan autentikasi; pada mode selain development, endpoint simulasi juga tetap terlindungi.
 
-Role PostgreSQL pada `DATABASE_URL` harus memiliki izin `USAGE` dan `CREATE` pada schema `public` karena backend membuat tabel saat pertama kali dipakai. Jika muncul `permission denied for schema public`, jalankan sebagai pemilik database atau administrator PostgreSQL:
+Role PostgreSQL pada `DATABASE_URL` harus memiliki izin `USAGE` dan `CREATE` pada schema `public` untuk menjalankan migrasi. Jika muncul `permission denied for schema public`, jalankan sebagai pemilik database atau administrator PostgreSQL:
 
 ```sql
 GRANT USAGE, CREATE ON SCHEMA public TO aggregator;
@@ -47,6 +54,7 @@ Semua endpoint mengembalikan JSON kecuali `GET /`.
 | `GET` | `/api/menu` | Menu dari Dummy GrabFood API (Bearer owner) |
 | `GET` | `/api/dashboard` | Ringkasan pesanan (Bearer owner) |
 | `GET` | `/api/orders` | Pesanan dengan filter dan pagination (Bearer owner) |
+| `POST` | `/api/orders` | Checkout publik dari Website; backend menghitung harga dan menyimpan pesanan |
 | `GET` | `/api/orders/history` | Riwayat pesanan (Bearer owner) |
 | `GET` | `/api/notifications?since=<ISO-8601>` | Pesanan terbaru (Bearer owner) |
 | `GET` | `/api/orders/:id` | Detail pesanan (Bearer owner) |
@@ -97,6 +105,8 @@ Respons daftar memiliki bentuk:
 Objek pesanan ternormalisasi mencakup `id`, `platform`, `orderId`, `orderNumber`, `status`, `orderTime`, `customer`, `items`, `total`, `currency`, dan `notes`. Setiap request daftar/dashboard mengambil data terbaru dari sumber; frontend dapat melakukan polling secara berkala.
 
 API aggregator memperbarui snapshot pesanan pada setiap request daftar/dashboard dan menyimpannya ke PostgreSQL bila `DATABASE_URL` tersedia. Jika suatu sumber sementara gagal, snapshot tersimpan tetap dapat dilihat dan respons mencantumkan status sumber yang gagal.
+
+Checkout Website mengirim `customer: { name, phone }`, `items: [{ id, quantity }]`, dan `notes` ke `POST /api/orders` tanpa Bearer token. Backend menerima ID menu Website yang dikenal, mengabaikan harga dari browser, menghitung total dari katalog server, lalu menyimpan pesanan dengan `platform: "Website"`, status `PENDING_PAYMENT`, dan `paymentStatus: "pending"`. Pesanan Website ikut tampil pada daftar/dashboard owner tetapi tidak dapat diproses sampai pembayaran tersedia. Terapkan migrasi database baru dengan `npm run db:migrate` sebelum menggunakan checkout pada PostgreSQL.
 
 ## Pengembangan
 
