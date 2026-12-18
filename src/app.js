@@ -68,6 +68,13 @@ export function createApp({
       });
     }
 
+    if (error.code === 'database_not_migrated') {
+      return res.status(503).json({
+        error: error.code,
+        message: error.message,
+      });
+    }
+
     const status = Number.isInteger(error.status) ? error.status : 500;
     if (status >= 500) console.error(error.message);
     res.status(status).json({

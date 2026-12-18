@@ -337,6 +337,26 @@ test('database schema permission errors are explained to chat clients', async ()
   }, { orderRepository });
 });
 
+test('database migration errors explain how to initialize the schema', async () => {
+  const orderRepository = {
+    save: async () => {},
+    list: async () => {
+      const error = new Error('Skema database belum lengkap. Jalankan npm run db:migrate.');
+      error.code = 'database_not_migrated';
+      throw error;
+    },
+  };
+
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const response = await ownerFetch(baseUrl, '/api/orders');
+    const body = await response.json();
+
+    assert.equal(response.status, 503);
+    assert.equal(body.error, 'database_not_migrated');
+    assert.match(body.message, /npm run db:migrate/);
+  }, { orderRepository });
+});
+
 test('chat messages use the AI service and return its reply', async () => {
   const calls = [];
   const aiClient = new AIServiceClient({
