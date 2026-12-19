@@ -3,6 +3,7 @@ import { UpstreamError } from './grabFoodClient.js';
 
 const ORDER_LIST_PATH = '/api/v2/order/get_order_list';
 const ORDER_DETAIL_PATH = '/api/v2/order/get_order_detail';
+const CREATE_ORDER_PATH = '/api/v2/order/create_order';
 const MAX_PAGE_SIZE = 100;
 const MAX_ORDER_DETAILS = 50;
 const FIFTEEN_DAYS = 15 * 24 * 60 * 60;
@@ -87,7 +88,11 @@ export class ShopeeClient {
     return { orders };
   }
 
-  async request(apiPath, businessParams) {
+  simulateOrder() {
+    return this.request(CREATE_ORDER_PATH, {}, { method: 'POST' });
+  }
+
+  async request(apiPath, businessParams, options = {}) {
     const timestamp = Math.floor(this.now() / 1000);
     const sign = createHmac('sha256', this.partnerKey)
       .update(`${this.partnerId}${apiPath}${timestamp}${this.accessToken}${this.shopId}`)
@@ -103,7 +108,10 @@ export class ShopeeClient {
 
     let response;
     try {
-      response = await this.fetchImpl(`${this.baseUrl}${apiPath}?${params}`);
+      response = await this.fetchImpl(`${this.baseUrl}${apiPath}?${params}`, {
+        ...options,
+        method: options.method ?? 'GET',
+      });
     } catch {
       throw new UpstreamError('Tidak dapat terhubung ke layanan Shopee.');
     }

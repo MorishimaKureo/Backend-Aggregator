@@ -58,7 +58,7 @@ Semua endpoint mengembalikan JSON kecuali `GET /`.
 | `GET` | `/api/orders/history` | Riwayat pesanan (Bearer owner) |
 | `GET` | `/api/notifications?since=<ISO-8601>` | Pesanan terbaru (Bearer owner) |
 | `GET` | `/api/orders/:id` | Detail pesanan (Bearer owner) |
-| `POST` | `/api/orders/simulate` | Membuat pesanan simulasi (tanpa Bearer hanya di development) |
+| `POST` | `/api/orders/simulate` | Secara acak membuat pesanan simulasi di GrabFood, Shopee, atau keduanya (tanpa Bearer hanya di development) |
 | `PATCH` | `/api/orders/:id/status` | Memperbarui status pesanan (Bearer owner) |
 | `POST` | `/api/chat/sessions` | Membuat sesi chat pelanggan dengan nama dan nomor telepon |
 | `POST` | `/api/chat/sessions/:sessionId/messages` | Mengirim pesan pelanggan ke AI Service dan menerima balasan chatbot |
@@ -107,6 +107,8 @@ Objek pesanan ternormalisasi mencakup `id`, `platform`, `orderId`, `orderNumber`
 API aggregator memperbarui snapshot GrabFood dan Shopee pada setiap request daftar/dashboard dan menyimpannya ke PostgreSQL bila `DATABASE_URL` tersedia. Jika suatu sumber sementara gagal atau belum dikonfigurasi, snapshot dari sumber lain serta data yang sudah tersimpan tetap dapat dilihat; respons `sources` mencantumkan status masing-masing sumber. Status pesanan Shopee dipetakan ke status operasional aggregator (`READY_TO_SHIP` menjadi `ACCEPTED`, `PROCESSED` menjadi `PROCESSING`, `SHIPPED` menjadi `READY_FOR_COLLECTION`, dan `COMPLETED` menjadi `DELIVERED`). Perubahan status melalui endpoint PATCH saat ini hanya mendukung GrabFood.
 
 Checkout Website mengirim `customer: { name, phone }`, `items: [{ id, quantity }]`, dan `notes` ke `POST /api/orders` tanpa Bearer token. Backend menerima ID menu Website yang dikenal, mengabaikan harga dari browser, menghitung total dari katalog server, lalu menyimpan pesanan dengan `platform: "Website"`, status `PENDING_PAYMENT`, dan `paymentStatus: "pending"`. Pesanan Website ikut tampil pada daftar/dashboard owner tetapi tidak dapat diproses sampai pembayaran tersedia. Terapkan migrasi database baru dengan `npm run db:migrate` sebelum menggunakan checkout pada PostgreSQL.
+
+`POST /api/orders/simulate` memilih secara acak dan setara antara simulasi GrabFood, Shopee, atau keduanya. Respons menyertakan `platform` (`GrabFood`, `Shopee`, atau `both`) dan hasil simulasi pada `data`. Simulasi Shopee menggunakan ekstensi mock `POST /api/v2/order/create_order`.
 
 ## Pengembangan
 

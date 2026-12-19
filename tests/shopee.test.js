@@ -65,6 +65,30 @@ test('Shopee client signs requests, paginates, and fetches order details', async
   assert.match(calls[2].searchParams.get('response_optional_fields'), /item_list/);
 });
 
+test('Shopee simulation sends a signed POST to the mock create-order endpoint', async () => {
+  let request;
+  const client = new ShopeeClient({
+    ...credentials,
+    fetchImpl: async (url, options) => {
+      request = { url: new URL(url), options };
+      return Response.json({ error: '', response: { order_sn: 'SHP-SIM-1' } });
+    },
+  });
+
+  const result = await client.simulateOrder();
+
+  assert.equal(request.options.method, 'POST');
+  assert.equal(request.options.body, undefined);
+  assert.equal(request.url.pathname, '/api/v2/order/create_order');
+  const expectedSign = createHmac('sha256', credentials.partnerKey)
+    .update(
+      `${credentials.partnerId}${request.url.pathname}1800000000${credentials.accessToken}${credentials.shopId}`,
+    )
+    .digest('hex');
+  assert.equal(request.url.searchParams.get('sign'), expectedSign);
+  assert.equal(result.response.order_sn, 'SHP-SIM-1');
+});
+
 test('Shopee orders are normalized and included in aggregator order results', async () => {
   const orderRepository = new MemoryOrderRepository();
   const shopeeOrder = {

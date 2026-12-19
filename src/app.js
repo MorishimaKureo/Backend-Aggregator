@@ -18,6 +18,7 @@ export function createApp({
   ownerPassword = process.env.OWNER_PASSWORD,
   jwtSecret = process.env.JWT_SECRET,
   nodeEnv = process.env.NODE_ENV,
+  random = Math.random,
 } = {}) {
   const app = express();
   const allowedOrigin = process.env.FRONTEND_ORIGIN;
@@ -52,7 +53,7 @@ export function createApp({
   app.use('/api/orders', createCustomerOrderRouter({ orderRepository }));
   app.use('/api', requireOwner(jwtSecret, {
     allowDevelopmentSimulation: nodeEnv === 'development',
-  }), createOrderRouter({ grabClient, shopeeClient, orderRepository }));
+  }), createOrderRouter({ grabClient, shopeeClient, orderRepository, random }));
 
   app.use((req, res) => {
     res.status(404).json({

@@ -14,6 +14,7 @@ export function createOrderRouter({
   grabClient,
   shopeeClient,
   orderRepository,
+  random = Math.random,
 }) {
   const router = Router();
 
@@ -149,12 +150,29 @@ export function createOrderRouter({
 
   router.post('/orders/simulate', async (req, res, next) => {
     try {
-      const result = await grabClient.simulateOrder();
-      const newOrder = result.orderBaru ?? result.order;
-      if (newOrder) {
-        await orderRepository.save([normalizeOrder(newOrder)]);
+      const platforms = ['GrabFood', 'Shopee', 'both'];
+      const platform = platforms[Math.floor(random() * platforms.length)];
+      const data = {};
+
+      if (platform === 'GrabFood' || platform === 'both') {
+        data.grabFood = await grabClient.simulateOrder();
+        const newOrder = data.grabFood.orderBaru ?? data.grabFood.order;
+        if (newOrder) {
+          await orderRepository.save([normalizeOrder(newOrder)]);
+        }
       }
-      res.status(201).json({ success: true, data: result });
+
+      if (platform === 'Shopee' || platform === 'both') {
+        data.shopee = await shopeeClient.simulateOrder();
+      }
+
+      res.status(201).json({
+        success: true,
+        platform,
+        data: platform === 'GrabFood' ? data.grabFood
+          : platform === 'Shopee' ? data.shopee
+            : data,
+      });
     } catch (error) {
       next(error);
     }

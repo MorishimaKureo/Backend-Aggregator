@@ -269,6 +269,48 @@ test('order status is validated and forwarded to GrabFood', async () => {
   });
 });
 
+test('order simulation randomly selects GrabFood, Shopee, or both', async () => {
+  const choices = [0, 0.5, 0.9];
+  let grabCalls = 0;
+  let shopeeCalls = 0;
+  const grabClient = fakeGrabClient({
+    simulateOrder: async () => {
+      grabCalls += 1;
+      return { orderBaru: sampleOrders[1] };
+    },
+  });
+  const shopeeClient = {
+    simulateOrder: async () => {
+      shopeeCalls += 1;
+      return { response: { order_sn: 'SHP-SIM-1' } };
+    },
+  };
+
+  await withServer(grabClient, async (baseUrl) => {
+    const grab = await fetch(`${baseUrl}/api/orders/simulate`, { method: 'POST' });
+    const grabBody = await grab.json();
+    assert.equal(grabBody.platform, 'GrabFood');
+    assert.equal(grabBody.data.orderBaru.orderID, 'GRAB-2');
+
+    const shopee = await fetch(`${baseUrl}/api/orders/simulate`, { method: 'POST' });
+    const shopeeBody = await shopee.json();
+    assert.equal(shopeeBody.platform, 'Shopee');
+    assert.equal(shopeeBody.data.response.order_sn, 'SHP-SIM-1');
+
+    const both = await fetch(`${baseUrl}/api/orders/simulate`, { method: 'POST' });
+    const bothBody = await both.json();
+    assert.equal(bothBody.platform, 'both');
+    assert.equal(bothBody.data.grabFood.orderBaru.orderID, 'GRAB-2');
+    assert.equal(bothBody.data.shopee.response.order_sn, 'SHP-SIM-1');
+    assert.equal(grabCalls, 2);
+    assert.equal(shopeeCalls, 2);
+  }, {
+    nodeEnv: 'development',
+    random: () => choices.shift(),
+    shopeeClient,
+  });
+});
+
 test('order simulation skips owner auth only in development mode', async () => {
   await withServer(fakeGrabClient(), async (baseUrl) => {
     const simulated = await fetch(`${baseUrl}/api/orders/simulate`, {
@@ -278,7 +320,7 @@ test('order simulation skips owner auth only in development mode', async () => {
 
     const dashboard = await fetch(`${baseUrl}/api/dashboard`);
     assert.equal(dashboard.status, 401);
-  }, { nodeEnv: 'development' });
+  }, { nodeEnv: 'development', random: () => 0 });
 
   await withServer(fakeGrabClient(), async (baseUrl) => {
     const simulated = await fetch(`${baseUrl}/api/orders/simulate`, {
