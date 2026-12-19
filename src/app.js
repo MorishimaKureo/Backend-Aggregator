@@ -1,5 +1,6 @@
 import express from 'express';
 import { GrabFoodClient } from './services/grabFoodClient.js';
+import { ShopeeClient } from './services/shopeeClient.js';
 import { createOrderRepository } from './services/orderRepository.js';
 import { createOrderRouter } from './routes/orders.js';
 import { createCustomerOrderRouter } from './routes/customerOrders.js';
@@ -10,6 +11,7 @@ import { AIServiceClient } from './services/aiServiceClient.js';
 
 export function createApp({
   grabClient = new GrabFoodClient(),
+  shopeeClient = new ShopeeClient(),
   orderRepository = createOrderRepository(),
   aiClient = process.env.AI_SERVICE_URL ? new AIServiceClient() : null,
   ownerUsername = process.env.OWNER_USERNAME,
@@ -50,7 +52,7 @@ export function createApp({
   app.use('/api/orders', createCustomerOrderRouter({ orderRepository }));
   app.use('/api', requireOwner(jwtSecret, {
     allowDevelopmentSimulation: nodeEnv === 'development',
-  }), createOrderRouter({ grabClient, orderRepository }));
+  }), createOrderRouter({ grabClient, shopeeClient, orderRepository }));
 
   app.use((req, res) => {
     res.status(404).json({

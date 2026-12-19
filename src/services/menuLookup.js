@@ -2,7 +2,7 @@
 const LEGACY_ITEM_ID = /^IDGFSTI-(MN-\d+)-\d+$/;
 
 export function getMenuLookup(item) {
-  const sourceId = item.source_item_id ?? item.id;
+  const sourceId = item.source_item_id ?? item.id ?? item.item_id;
   const grabId = item.grab_item_id ?? item.grabItemID;
   const embeddedId = LEGACY_ITEM_ID.exec(grabId)?.[1];
   const preferredId = item.menuID ?? embeddedId;

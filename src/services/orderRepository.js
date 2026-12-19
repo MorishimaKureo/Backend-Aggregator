@@ -31,7 +31,7 @@ export class MemoryOrderRepository {
 
   async save(orders) {
     for (const order of orders) {
-      if (order.platform === 'GrabFood') this.orders.set(order.id, order);
+      if (['GrabFood', 'Shopee'].includes(order.platform)) this.orders.set(order.id, order);
     }
   }
 
@@ -120,10 +120,10 @@ export class PostgresOrderRepository {
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
-      const merchantId = await this.getMerchantId(client, orders[0]?.sourceData);
 
       for (const order of orders) {
         const source = order.sourceData ?? {};
+        const merchantId = await this.getMerchantId(client, source);
         const sourceItems = Array.isArray(source.items)
           ? source.items
           : Array.isArray(source.item_list) ? source.item_list : [];
@@ -169,7 +169,12 @@ export class PostgresOrderRepository {
             JSON.stringify(source.price ?? {}),
             JSON.stringify(source.currency ?? order.currency),
             JSON.stringify(source.featureFlags ?? {}),
-            JSON.stringify(source.receiver ?? source.customer ?? {}),
+            JSON.stringify(source.receiver ?? source.customer ?? {
+              name: source.recipient_address?.name ?? source.buyer_username,
+              phones: source.recipient_address?.phone,
+              address: source.recipient_address,
+              notes: source.note,
+            }),
             order.total,
             order.platform,
           ],
@@ -189,8 +194,12 @@ export class PostgresOrderRepository {
             [
               orderPk,
               menuId,
-              sourceItem.id == null ? null : String(sourceItem.id),
-              sourceItem.grabItemID == null ? null : String(sourceItem.grabItemID),
+              (sourceItem.id ?? sourceItem.item_id) == null
+                ? null
+                : String(sourceItem.id ?? sourceItem.item_id),
+              (sourceItem.grabItemID ?? sourceItem.grab_item_id) == null
+                ? null
+                : String(sourceItem.grabItemID ?? sourceItem.grab_item_id),
               item.name,
               item.quantity,
               item.unitPrice,
@@ -205,8 +214,8 @@ export class PostgresOrderRepository {
         if (!previous || previous.status !== order.status) {
           await client.query(
             `INSERT INTO order_status_history (order_pk, status, change_source)
-             VALUES ($1, $2, 'grabfood')`,
-            [orderPk, order.status],
+             VALUES ($1, $2, $3)`,
+            [orderPk, order.status, order.platform?.toLowerCase() ?? 'grabfood'],
           );
         }
       }
@@ -348,9 +357,9 @@ export class PostgresOrderRepository {
           items: [],
           total: Number(row.total),
           currency: row.currency?.code ?? (typeof row.currency === 'string' ? row.currency : 'IDR'),
-          notes: address?.deliveryInstruction ?? '',
+          notes: receiver.notes ?? address?.deliveryInstruction ?? '',
           paymentStatus: row.payment_status,
-          source: row.platform === 'Website' ? 'Website' : 'grabfood',
+          source: row.platform === 'Website' ? 'Website' : row.platform.toLowerCase(),
         };
         orders.set(row.aggregator_order_id, order);
       }
