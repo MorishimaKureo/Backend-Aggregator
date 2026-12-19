@@ -2,18 +2,18 @@
 
 [Validasi dan analisis pesanan simulasi](data-science/README.md) - jalankan `npm run test:data` dan `npm run analyze`.
 
-Backend REST API untuk menyajikan pesanan GrabFood yang telah dinormalisasi agar dapat digunakan dashboard frontend. Token OAuth untuk Dummy GrabFood API diminta oleh backend; `CLIENT_SECRET` tidak pernah dikirim ke browser.
+Backend REST API untuk menyajikan pesanan GrabFood dan Shopee yang telah dinormalisasi agar dapat digunakan dashboard frontend. Token OAuth untuk Dummy GrabFood API diminta oleh backend; kredensial Shopee hanya digunakan dari backend dan tidak pernah dikirim ke browser.
 
 ## Menjalankan server
 
-Salin `.env.example` menjadi `.env`, lalu isi kredensial client, URL API GrabFood, dan `DATABASE_URL` PostgreSQL. Jalankan layanan AI dari [Iqfaqy/ai-sevice](https://github.com/Iqfaqy/ai-sevice) pada `AI_SERVICE_URL` (default `http://localhost:8000`). Konfigurasikan layanan AI dengan database PostgreSQL yang sama melalui `DATABASE_URL` agar sesi, menu, dan status pesanan dapat dibagikan. Pastikan database, layanan AI, dan Dummy API tersedia, lalu jalankan:
+Salin `.env.example` menjadi `.env`, lalu isi kredensial client, URL API GrabFood, kredensial API Shopee, dan `DATABASE_URL` PostgreSQL. Integrasi Shopee menggunakan `SHOPEE_API`, `PARTNER_ID`, `PARTNER_KEY`, `ACCESS_TOKEN`, dan `SHOP_ID`; seluruh nilai harus tersedia agar backend mengambil pesanan Shopee. Backend menandatangani request API v2 dan mengambil detail untuk setiap pesanan yang ditemukan pada jendela pembaruan 15 hari. Mock Shopee pada dokumentasi berjalan di port `3000` secara default, sama dengan backend ini; ubah `PORT` pada salah satu layanan atau set `SHOPEE_API` ke port yang dipakai mock agar keduanya dapat berjalan bersamaan. Jalankan layanan AI dari [Iqfaqy/ai-sevice](https://github.com/Iqfaqy/ai-sevice) pada `AI_SERVICE_URL` (default `http://localhost:8000`). Konfigurasikan layanan AI dengan database PostgreSQL yang sama melalui `DATABASE_URL` agar sesi, menu, dan status pesanan dapat dibagikan. Pastikan database, layanan AI, dan API sumber tersedia, lalu jalankan:
 
 ```bash
 npm install
 npm start
 ```
 
-Server berjalan pada port `3000` secara default. `PORT`, `GRAB_API`, `CLIENT_ID`, `CLIENT_SECRET`, `SCOPE`, `AI_SERVICE_URL`, dan `DATABASE_URL` dapat diatur melalui `.env`. Sebelum menjalankan backend dengan PostgreSQL, terapkan migrasi:
+Server berjalan pada port `3000` secara default. `PORT`, `GRAB_API`, `CLIENT_ID`, `CLIENT_SECRET`, `SCOPE`, `SHOPEE_API`, `PARTNER_ID`, `PARTNER_KEY`, `ACCESS_TOKEN`, `SHOP_ID`, `AI_SERVICE_URL`, dan `DATABASE_URL` dapat diatur melalui `.env`. Sebelum menjalankan backend dengan PostgreSQL, terapkan migrasi:
 
 ```bash
 npm run db:migrate
@@ -52,13 +52,13 @@ Semua endpoint mengembalikan JSON kecuali `GET /`.
 | `POST` | `/api/auth/login` | Login owner dan memperoleh JWT |
 | `GET` | `/api/auth/me` | Identitas owner dari JWT (Bearer) |
 | `GET` | `/api/menu` | Menu dari Dummy GrabFood API (Bearer owner) |
-| `GET` | `/api/dashboard` | Ringkasan pesanan (Bearer owner) |
-| `GET` | `/api/orders` | Pesanan dengan filter dan pagination (Bearer owner) |
+| `GET` | `/api/dashboard` | Ringkasan pesanan GrabFood, Shopee, dan Website (Bearer owner) |
+| `GET` | `/api/orders` | Pesanan GrabFood dan Shopee dengan filter dan pagination (Bearer owner) |
 | `POST` | `/api/orders` | Checkout publik dari Website; backend menghitung harga dan menyimpan pesanan |
 | `GET` | `/api/orders/history` | Riwayat pesanan (Bearer owner) |
 | `GET` | `/api/notifications?since=<ISO-8601>` | Pesanan terbaru (Bearer owner) |
 | `GET` | `/api/orders/:id` | Detail pesanan (Bearer owner) |
-| `POST` | `/api/orders/simulate` | Membuat pesanan simulasi (tanpa Bearer hanya di development) |
+| `POST` | `/api/orders/simulate` | Secara acak membuat pesanan simulasi di GrabFood, Shopee, atau keduanya (tanpa Bearer hanya di development) |
 | `PATCH` | `/api/orders/:id/status` | Memperbarui status pesanan (Bearer owner) |
 | `POST` | `/api/chat/sessions` | Membuat sesi chat pelanggan dengan nama dan nomor telepon |
 | `POST` | `/api/chat/sessions/:sessionId/messages` | Mengirim pesan pelanggan ke AI Service dan menerima balasan chatbot |
@@ -83,7 +83,7 @@ Content-Type: application/json
 
 Pengunjung anonim dapat membuat sesi dengan `{"visitorId":"<id-pengunjung>"}`. Endpoint pesan meneruskan teks (maksimal 1000 karakter) ke `POST /chat` pada AI Service. Respons mencakup data pesan pelanggan serta `reply`, `intent`, `confidence`, `escalated`, dan `orderInfo`. AI Service menyimpan percakapan dan menggunakan sesi chat yang sama; saat backend memakai penyimpanan memori, backend juga menyimpan pesan dan balasan bot secara lokal. Jika `AI_SERVICE_URL` tidak diatur, endpoint tetap menyimpan pesan pelanggan seperti sebelumnya tanpa balasan AI.
 
-Filter daftar pesanan: `platform=GrabFood`, `status=ACCEPTED` (alias `state`), `search=<teks>`, `page=1`, dan `pageSize=25` (maksimum 100). Contoh:
+Filter daftar pesanan: `platform=GrabFood` atau `platform=Shopee`, `status=ACCEPTED` (alias `state`), `search=<teks>`, `page=1`, dan `pageSize=25` (maksimum 100). Contoh:
 
 ```http
 GET /api/orders?platform=GrabFood&status=ACCEPTED&search=latte&page=1&pageSize=20
@@ -104,9 +104,11 @@ Respons daftar memiliki bentuk:
 
 Objek pesanan ternormalisasi mencakup `id`, `platform`, `orderId`, `orderNumber`, `status`, `orderTime`, `customer`, `items`, `total`, `currency`, dan `notes`. Setiap request daftar/dashboard mengambil data terbaru dari sumber; frontend dapat melakukan polling secara berkala.
 
-API aggregator memperbarui snapshot pesanan pada setiap request daftar/dashboard dan menyimpannya ke PostgreSQL bila `DATABASE_URL` tersedia. Jika suatu sumber sementara gagal, snapshot tersimpan tetap dapat dilihat dan respons mencantumkan status sumber yang gagal.
+API aggregator memperbarui snapshot GrabFood dan Shopee pada setiap request daftar/dashboard dan menyimpannya ke PostgreSQL bila `DATABASE_URL` tersedia. Jika suatu sumber sementara gagal atau belum dikonfigurasi, snapshot dari sumber lain serta data yang sudah tersimpan tetap dapat dilihat; respons `sources` mencantumkan status masing-masing sumber. Status pesanan Shopee dipetakan ke status operasional aggregator (`READY_TO_SHIP` menjadi `ACCEPTED`, `PROCESSED` menjadi `PROCESSING`, `SHIPPED` menjadi `READY_FOR_COLLECTION`, dan `COMPLETED` menjadi `DELIVERED`). Perubahan status melalui endpoint PATCH saat ini hanya mendukung GrabFood.
 
 Checkout Website mengirim `customer: { name, phone }`, `items: [{ id, quantity }]`, dan `notes` ke `POST /api/orders` tanpa Bearer token. Backend menerima ID menu Website yang dikenal, mengabaikan harga dari browser, menghitung total dari katalog server, lalu menyimpan pesanan dengan `platform: "Website"`, status `PENDING_PAYMENT`, dan `paymentStatus: "pending"`. Pesanan Website ikut tampil pada daftar/dashboard owner tetapi tidak dapat diproses sampai pembayaran tersedia. Terapkan migrasi database baru dengan `npm run db:migrate` sebelum menggunakan checkout pada PostgreSQL.
+
+`POST /api/orders/simulate` memilih secara acak dan setara antara simulasi GrabFood, Shopee, atau keduanya. Respons menyertakan `platform` (`GrabFood`, `Shopee`, atau `both`) dan hasil simulasi pada `data`. Simulasi Shopee menggunakan ekstensi mock `POST /api/v2/order/create_order`.
 
 ## Pengembangan
 

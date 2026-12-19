@@ -12,7 +12,9 @@ const allowedStatuses = new Set([
 
 export function createOrderRouter({
   grabClient,
+  shopeeClient,
   orderRepository,
+  random = Math.random,
 }) {
   const router = Router();
 
@@ -28,7 +30,7 @@ export function createOrderRouter({
 
   router.get('/orders', async (req, res, next) => {
     try {
-      const { orders, sources } = await loadOrders(grabClient, orderRepository);
+      const { orders, sources } = await loadOrders(grabClient, shopeeClient, orderRepository);
       const filtered = filterOrders(orders, req.query);
       const page = positiveInteger(req.query.page, 1);
       const pageSize = Math.min(positiveInteger(req.query.pageSize, 25), 100);
@@ -52,7 +54,7 @@ export function createOrderRouter({
 
   router.get('/orders/history', async (req, res, next) => {
     try {
-      const { orders, sources } = await loadOrders(grabClient, orderRepository);
+      const { orders, sources } = await loadOrders(grabClient, shopeeClient, orderRepository);
       const history = orders.filter((order) => ['DELIVERED', 'CANCELLED'].includes(order.status));
       const filtered = filterOrders(history, req.query);
       const page = positiveInteger(req.query.page, 1);
@@ -77,7 +79,7 @@ export function createOrderRouter({
 
   router.get('/dashboard', async (req, res, next) => {
     try {
-      const { orders, sources } = await loadOrders(grabClient, orderRepository);
+      const { orders, sources } = await loadOrders(grabClient, shopeeClient, orderRepository);
       const byStatus = {};
       const byPlatform = {};
       for (const order of orders) {
@@ -117,7 +119,7 @@ export function createOrderRouter({
         });
       }
 
-      const { orders, sources } = await loadOrders(grabClient, orderRepository);
+      const { orders, sources } = await loadOrders(grabClient, shopeeClient, orderRepository);
       const data = orders.filter((order) => {
         const orderTime = Date.parse(order.orderTime);
         return Number.isFinite(orderTime) && orderTime > since;
@@ -130,7 +132,7 @@ export function createOrderRouter({
 
   router.get('/orders/:id', async (req, res, next) => {
     try {
-      const { orders, sources } = await loadOrders(grabClient, orderRepository);
+      const { orders, sources } = await loadOrders(grabClient, shopeeClient, orderRepository);
       const order = orders.find((item) =>
         item.orderId === req.params.id || item.orderNumber === req.params.id,
       );
@@ -148,12 +150,29 @@ export function createOrderRouter({
 
   router.post('/orders/simulate', async (req, res, next) => {
     try {
-      const result = await grabClient.simulateOrder();
-      const newOrder = result.orderBaru ?? result.order;
-      if (newOrder) {
-        await orderRepository.save([normalizeOrder(newOrder)]);
+      const platforms = ['GrabFood', 'Shopee', 'both'];
+      const platform = platforms[Math.floor(random() * platforms.length)];
+      const data = {};
+
+      if (platform === 'GrabFood' || platform === 'both') {
+        data.grabFood = await grabClient.simulateOrder();
+        const newOrder = data.grabFood.orderBaru ?? data.grabFood.order;
+        if (newOrder) {
+          await orderRepository.save([normalizeOrder(newOrder)]);
+        }
       }
-      res.status(201).json({ success: true, data: result });
+
+      if (platform === 'Shopee' || platform === 'both') {
+        data.shopee = await shopeeClient.simulateOrder();
+      }
+
+      res.status(201).json({
+        success: true,
+        platform,
+        data: platform === 'GrabFood' ? data.grabFood
+          : platform === 'Shopee' ? data.shopee
+            : data,
+      });
     } catch (error) {
       next(error);
     }
@@ -169,7 +188,7 @@ export function createOrderRouter({
         });
       }
 
-      const { orders } = await loadOrders(grabClient, orderRepository);
+      const { orders } = await loadOrders(grabClient, shopeeClient, orderRepository);
       const order = orders.find((item) =>
         item.orderId === req.params.id || item.orderNumber === req.params.id,
       );
@@ -183,6 +202,12 @@ export function createOrderRouter({
         return res.status(409).json({
           error: 'website_order_payment_pending',
           message: 'Pesanan Website hanya dapat diproses setelah pembayaran lunas.',
+        });
+      }
+      if (order.platform !== 'GrabFood') {
+        return res.status(409).json({
+          error: 'platform_status_update_unsupported',
+          message: `Perubahan status pesanan ${order.platform} belum didukung melalui endpoint ini.`,
         });
       }
       const result = await grabClient.updateOrderStatus(order.orderId, status);
@@ -200,22 +225,39 @@ export function createOrderRouter({
   return router;
 }
 
-async function loadOrders(grabClient, orderRepository) {
-  let grabResult;
-  let source;
+async function loadOrders(grabClient, shopeeClient, orderRepository) {
+  const sources = [];
   const orders = [];
 
   try {
-    grabResult = await grabClient.getOrders();
-    orders.push(...extractOrders(grabResult).map((order) => normalizeOrder(order)));
-    source = { platform: 'GrabFood', status: 'connected', count: orders.length };
+    const result = await grabClient.getOrders();
+    const grabOrders = extractOrders(result).map((order) => normalizeOrder(order));
+    orders.push(...grabOrders);
+    sources.push({ platform: 'GrabFood', status: 'connected', count: grabOrders.length });
   } catch (error) {
-    source = { platform: 'GrabFood', status: 'error', error: safeError(error) };
+    sources.push({
+      platform: 'GrabFood',
+      status: error?.code === 'upstream_not_configured' ? 'not_configured' : 'error',
+      ...(error?.code === 'upstream_not_configured' ? {} : { error: safeError(error) }),
+    });
+  }
+
+  try {
+    const result = await shopeeClient.getOrders();
+    const shopeeOrders = extractOrders(result).map((order) => normalizeOrder(order, 'Shopee'));
+    orders.push(...shopeeOrders);
+    sources.push({ platform: 'Shopee', status: 'connected', count: shopeeOrders.length });
+  } catch (error) {
+    sources.push({
+      platform: 'Shopee',
+      status: error?.code === 'upstream_not_configured' ? 'not_configured' : 'error',
+      ...(error?.code === 'upstream_not_configured' ? {} : { error: safeError(error) }),
+    });
   }
 
   await orderRepository.save(orders);
   const storedOrders = await orderRepository.list();
-  if (storedOrders.length === 0 && source.status === 'error') {
+  if (storedOrders.length === 0 && sources.every((source) => source.status !== 'connected')) {
     const error = new Error('Semua sumber pesanan gagal diakses.');
     error.status = 502;
     error.code = 'sources_unavailable';
@@ -223,7 +265,7 @@ async function loadOrders(grabClient, orderRepository) {
   }
 
   storedOrders.sort((a, b) => Date.parse(b.orderTime) - Date.parse(a.orderTime));
-  return { orders: storedOrders, sources: [source] };
+  return { orders: storedOrders, sources };
 }
 
 function filterOrders(orders, query) {
