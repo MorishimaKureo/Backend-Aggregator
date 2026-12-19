@@ -89,6 +89,34 @@ test('Shopee simulation sends a signed POST to the mock create-order endpoint', 
   assert.equal(result.response.order_sn, 'SHP-SIM-1');
 });
 
+test('Shopee status updates send a signed POST with the order and new status', async () => {
+  let request;
+  const client = new ShopeeClient({
+    ...credentials,
+    fetchImpl: async (url, options) => {
+      request = { url: new URL(url), options };
+      return Response.json({ error: '', response: { update_time: 1_800_000_001 } });
+    },
+  });
+
+  const result = await client.updateOrderStatus('SHP-1', 'PROCESSED');
+
+  assert.equal(request.options.method, 'POST');
+  assert.equal(request.url.pathname, '/api/v2/order/update_order_status');
+  assert.equal(request.options.headers['Content-Type'], 'application/json');
+  assert.deepEqual(JSON.parse(request.options.body), {
+    order_sn: 'SHP-1',
+    order_status: 'PROCESSED',
+  });
+  const expectedSign = createHmac('sha256', credentials.partnerKey)
+    .update(
+      `${credentials.partnerId}${request.url.pathname}1800000000${credentials.accessToken}${credentials.shopId}`,
+    )
+    .digest('hex');
+  assert.equal(request.url.searchParams.get('sign'), expectedSign);
+  assert.equal(result.response.update_time, 1_800_000_001);
+});
+
 test('Shopee orders are normalized and included in aggregator order results', async () => {
   const orderRepository = new MemoryOrderRepository();
   const shopeeOrder = {

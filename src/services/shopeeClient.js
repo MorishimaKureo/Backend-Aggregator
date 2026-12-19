@@ -4,6 +4,7 @@ import { UpstreamError } from './grabFoodClient.js';
 const ORDER_LIST_PATH = '/api/v2/order/get_order_list';
 const ORDER_DETAIL_PATH = '/api/v2/order/get_order_detail';
 const CREATE_ORDER_PATH = '/api/v2/order/create_order';
+const UPDATE_ORDER_STATUS_PATH = '/api/v2/order/update_order_status';
 const MAX_PAGE_SIZE = 100;
 const MAX_ORDER_DETAILS = 50;
 const FIFTEEN_DAYS = 15 * 24 * 60 * 60;
@@ -90,6 +91,18 @@ export class ShopeeClient {
 
   simulateOrder() {
     return this.request(CREATE_ORDER_PATH, {}, { method: 'POST' });
+  }
+
+  updateOrderStatus(orderSn, orderStatus) {
+    this.assertConfigured();
+    return this.request(UPDATE_ORDER_STATUS_PATH, {}, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        order_sn: orderSn,
+        order_status: orderStatus,
+      }),
+    });
   }
 
   async request(apiPath, businessParams, options = {}) {

@@ -10,6 +10,14 @@ const allowedStatuses = new Set([
   'CANCELLED',
 ]);
 
+const shopeeStatuses = {
+  ACCEPTED: 'READY_TO_SHIP',
+  PROCESSING: 'PROCESSED',
+  READY_FOR_COLLECTION: 'SHIPPED',
+  DELIVERED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+};
+
 export function createOrderRouter({
   grabClient,
   shopeeClient,
@@ -204,14 +212,33 @@ export function createOrderRouter({
           message: 'Pesanan Website hanya dapat diproses setelah pembayaran lunas.',
         });
       }
-      if (order.platform !== 'GrabFood') {
+      let updatedOrder;
+      if (order.platform === 'GrabFood') {
+        const result = await grabClient.updateOrderStatus(order.orderId, status);
+        updatedOrder = normalizeOrder(result.order ?? result);
+      } else if (order.platform === 'Shopee') {
+        const shopeeStatus = shopeeStatuses[status];
+        if (!shopeeStatus) {
+          return res.status(400).json({
+            error: 'invalid_status_for_platform',
+            message: `Status ${status} belum didukung untuk pesanan Shopee.`,
+          });
+        }
+
+        await shopeeClient.updateOrderStatus(order.orderId, shopeeStatus);
+        updatedOrder = { ...order, status };
+        Object.defineProperty(updatedOrder, 'sourceData', {
+          value: {
+            ...(order.sourceData ?? order),
+            order_status: shopeeStatus,
+          },
+        });
+      } else {
         return res.status(409).json({
           error: 'platform_status_update_unsupported',
           message: `Perubahan status pesanan ${order.platform} belum didukung melalui endpoint ini.`,
         });
       }
-      const result = await grabClient.updateOrderStatus(order.orderId, status);
-      const updatedOrder = normalizeOrder(result.order ?? result);
       await orderRepository.save([updatedOrder]);
       res.json({
         success: true,
