@@ -236,6 +236,32 @@ Contoh permintaan stok habis dengan pembatalan sebagian (ID item contoh dari sim
 
 `partial_cancel_item_list` mengurangi kuantitas dan total harga di simulasi. Pesanan tetap aktif bila masih ada item tersisa.
 
+### Memperbarui status pesanan (ekstensi simulasi)
+
+`POST /api/v2/order/update_order_status`
+
+Endpoint simulasi untuk mengubah status pesanan secara langsung; ini bukan endpoint resmi Shopee. JSON body:
+
+```json
+{
+  "order_sn": "TABUH18000000000001",
+  "order_status": "PROCESSED"
+}
+```
+
+`order_status` menerima status yang sama dengan filter pada daftar pesanan: `UNPAID`, `READY_TO_SHIP`, `PROCESSED`, `SHIPPED`, `COMPLETED`, `IN_CANCEL`, `CANCELLED`, atau `INVOICE_PENDING`. Jika nomor pesanan tidak ditemukan atau status tidak didukung, response mengikuti format error API Shopee (`error_param`). Response sukses mengikuti pola `cancel_order` dan berisi `response.update_time`:
+
+```json
+{
+  "request_id": "32-hex-character-id",
+  "error": "",
+  "message": "",
+  "response": {
+    "update_time": 1800000000
+  }
+}
+```
+
 ### Invoice pembeli
 
 `POST /api/v2/order/get_buyer_invoice_info`
@@ -302,7 +328,7 @@ Signature harus dihitung untuk path endpoint, bukan URL yang mencakup query stri
 - Ini server mock untuk pengembangan/integrasi, bukan proxy ke Shopee dan tidak memerlukan otorisasi akun Shopee.
 - Endpoint merchant info, order list/detail, cancel order, dan buyer invoice info mengikuti method, path, parameter, dan struktur utama response yang ditampilkan dokumentasi Shopee. API error menggunakan format Shopee API-level (HTTP 200 dengan `error`/`message`).
 - Beberapa nilai domain dan field menu/pesanan dibentuk untuk simulasi merchant minuman Indonesia; ini tidak menjadikan merchant ID/region Indonesia sebagai kredensial atau merchant resmi Shopee.
-- `get_menu` dan `create_order` adalah ekstensi lokal; struktur menu disesuaikan dari katalog Warkop Tabuh Ngopi.
+- `get_menu` dan `create_order` adalah ekstensi lokal dengan menu yang disesuaikan dari katalog Warkop Tabuh Ngopi; `update_order_status` juga merupakan ekstensi simulasi.
 - Signature memakai HMAC-SHA256 dan format umum API v2: `partner_id + api_path + timestamp + access_token + shop_id` (merchant memakai `merchant_id` sebagai identitas pada posisi tersebut). Validasi waktu dibatasi 5 menit.
 - Penyimpanan in-memory, tidak ada database, pembayaran, stok nyata, pengiriman, webhook, token refresh, otorisasi seller, atau idempotensi.
 - Simulasi ini tidak menggantikan kredensial maupun aturan bisnis Shopee production. Cocokkan schema aktual dan kebijakan terbaru dari portal Shopee sebelum menghubungkan integrasi real.

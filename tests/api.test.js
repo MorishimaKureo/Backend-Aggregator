@@ -269,6 +269,41 @@ test('order status is validated and forwarded to GrabFood', async () => {
   });
 });
 
+test('Shopee status updates map aggregator status and persist the updated order', async () => {
+  const sourceOrder = {
+    order_sn: 'SHP-1',
+    order_status: 'READY_TO_SHIP',
+    create_time: 1_800_000_000,
+    total_amount: 25000,
+    item_list: [],
+  };
+  let forwarded;
+  const orderRepository = new MemoryOrderRepository();
+  const shopeeClient = {
+    getOrders: async () => ({ orders: [sourceOrder] }),
+    updateOrderStatus: async (orderSn, status) => {
+      forwarded = { orderSn, status };
+      sourceOrder.order_status = status;
+      return { response: { update_time: 1_800_000_001 } };
+    },
+  };
+
+  await withServer(fakeGrabClient({ getOrders: async () => ({ orders: [] }) }), async (baseUrl) => {
+    const response = await ownerFetch(baseUrl, '/api/orders/SHP-1/status', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'PROCESSING' }),
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(forwarded, { orderSn: 'SHP-1', status: 'PROCESSED' });
+    assert.equal(body.data.platform, 'Shopee');
+    assert.equal(body.data.status, 'PROCESSING');
+    assert.equal((await orderRepository.list())[0].status, 'PROCESSING');
+  }, { orderRepository, shopeeClient });
+});
+
 test('order simulation randomly selects GrabFood, Shopee, or both', async () => {
   const choices = [0, 0.5, 0.9];
   let grabCalls = 0;
