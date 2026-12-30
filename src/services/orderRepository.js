@@ -31,13 +31,27 @@ export class MemoryOrderRepository {
 
   async save(orders) {
     for (const order of orders) {
-      if (['GrabFood', 'Shopee'].includes(order.platform)) this.orders.set(order.id, order);
+      this.orders.set(order.id, order);
     }
   }
 
   async createWebsiteOrder(order) {
     this.orders.set(order.id, order);
     return order;
+  }
+
+  async confirmWebsitePayment(id) {
+    const order = this.orders.get(id);
+    if (!order || order.platform !== 'Website' || order.paymentStatus !== 'pending') {
+      return false;
+    }
+
+    this.orders.set(id, {
+      ...order,
+      status: 'ACCEPTED',
+      paymentStatus: 'paid',
+    });
+    return true;
   }
 
   async list() {
@@ -288,6 +302,45 @@ export class PostgresOrderRepository {
       );
       await client.query('COMMIT');
       return order;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async confirmWebsitePayment(id) {
+    await this.initialize();
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const { rows } = await client.query(
+        `SELECT order_pk, platform, payment_status
+         FROM orders
+         WHERE aggregator_order_id = $1
+         FOR UPDATE`,
+        [id],
+      );
+      const order = rows[0];
+      if (!order || order.platform !== 'Website' || order.payment_status !== 'pending') {
+        await client.query('COMMIT');
+        return false;
+      }
+
+      await client.query(
+        `UPDATE orders
+         SET payment_status = 'paid', status = 'ACCEPTED', updated_at = now()
+         WHERE order_pk = $1`,
+        [order.order_pk],
+      );
+      await client.query(
+        `INSERT INTO order_status_history (order_pk, status, change_source)
+         VALUES ($1, 'ACCEPTED', 'website_payment_confirmation')`,
+        [order.order_pk],
+      );
+      await client.query('COMMIT');
+      return true;
     } catch (error) {
       await client.query('ROLLBACK');
       throw error;

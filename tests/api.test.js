@@ -204,6 +204,49 @@ test('unpaid website orders cannot be forwarded to the GrabFood status API', asy
   }, { orderRepository });
 });
 
+test('owner confirms website payment before changing operational status', async () => {
+  const orderRepository = new MemoryOrderRepository();
+  await withServer(fakeGrabClient(), async (baseUrl) => {
+    const checkout = await fetch(`${baseUrl}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer: { name: 'Sari', phone: '08123456789' },
+        items: [{ id: 'p1', quantity: 1 }],
+      }),
+    });
+    const { data: created } = await checkout.json();
+    const paymentPath = `/api/orders/${encodeURIComponent(created.orderId)}/payment`;
+
+    const unauthorized = await fetch(`${baseUrl}${paymentPath}`, { method: 'PATCH' });
+    assert.equal(unauthorized.status, 401);
+
+    const paymentResponse = await ownerFetch(baseUrl, paymentPath, { method: 'PATCH' });
+    const paymentResult = await paymentResponse.json();
+    assert.equal(paymentResponse.status, 200);
+    assert.equal(paymentResult.data.paymentStatus, 'paid');
+    assert.equal(paymentResult.data.status, 'ACCEPTED');
+
+    const duplicate = await ownerFetch(baseUrl, paymentPath, { method: 'PATCH' });
+    assert.equal(duplicate.status, 409);
+    assert.equal((await duplicate.json()).error, 'website_order_payment_not_pending');
+
+    const statusResponse = await ownerFetch(
+      baseUrl,
+      `/api/orders/${encodeURIComponent(created.orderId)}/status`,
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'PROCESSING' }),
+      },
+    );
+    const statusResult = await statusResponse.json();
+    assert.equal(statusResponse.status, 200);
+    assert.equal(statusResult.data.status, 'PROCESSING');
+    assert.equal(statusResult.data.paymentStatus, 'paid');
+  }, { orderRepository });
+});
+
 test('notifications return recently received orders and validate the time cursor', async () => {
   await withServer(fakeGrabClient(), async (baseUrl) => {
     const invalid = await ownerFetch(baseUrl, '/api/notifications?since=invalid-date');

@@ -91,3 +91,31 @@ test('Saving a Website order writes pending payment and its line items transacti
   assert.equal(statements[0].sql, 'BEGIN');
   assert.equal(statements.at(-1).sql, 'COMMIT');
 });
+
+test('Confirming a Website payment locks and updates the order transactionally', async () => {
+  const { PostgresOrderRepository } = await import('../src/services/orderRepository.js');
+  const repository = new PostgresOrderRepository('test');
+  const statements = [];
+  const client = {
+    async query(sql, values) {
+      statements.push({ sql, values });
+      if (sql.includes('SELECT order_pk, platform, payment_status')) {
+        return {
+          rows: [{ order_pk: 42, platform: 'Website', payment_status: 'pending' }],
+        };
+      }
+      return { rows: [] };
+    },
+    release() {},
+  };
+  repository.ready = Promise.resolve();
+  repository.pool = { connect: async () => client };
+
+  assert.equal(await repository.confirmWebsitePayment('TN-test'), true);
+  assert.match(statements[1].sql, /FOR UPDATE/);
+  assert.ok(statements.some(({ sql }) => sql.includes("payment_status = 'paid'")));
+  assert.ok(statements.some(({ sql, values }) =>
+    sql.includes('website_payment_confirmation') && values[0] === 42,
+  ));
+  assert.equal(statements.at(-1).sql, 'COMMIT');
+});
