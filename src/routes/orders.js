@@ -186,6 +186,52 @@ export function createOrderRouter({
     }
   });
 
+  router.patch('/orders/:id/payment', async (req, res, next) => {
+    try {
+      const { orders } = await loadOrders(grabClient, shopeeClient, orderRepository);
+      const order = orders.find((item) =>
+        item.orderId === req.params.id || item.orderNumber === req.params.id,
+      );
+      if (!order) {
+        return res.status(404).json({
+          error: 'order_not_found',
+          message: `Pesanan ${req.params.id} tidak ditemukan.`,
+        });
+      }
+      if (order.platform !== 'Website') {
+        return res.status(409).json({
+          error: 'website_payment_confirmation_unsupported',
+          message: 'Konfirmasi pembayaran manual hanya tersedia untuk pesanan Website.',
+        });
+      }
+      if (order.paymentStatus !== 'pending') {
+        return res.status(409).json({
+          error: 'website_order_payment_not_pending',
+          message: 'Pembayaran pesanan ini sudah dikonfirmasi atau tidak menunggu pembayaran.',
+        });
+      }
+
+      const confirmed = await orderRepository.confirmWebsitePayment(order.id);
+      if (!confirmed) {
+        return res.status(409).json({
+          error: 'website_order_payment_not_pending',
+          message: 'Status pembayaran sudah berubah. Muat ulang pesanan sebelum mencoba lagi.',
+        });
+      }
+
+      res.json({
+        success: true,
+        data: {
+          ...order,
+          status: 'ACCEPTED',
+          paymentStatus: 'paid',
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  });
+
   router.patch('/orders/:id/status', async (req, res, next) => {
     try {
       const status = String(req.body?.status ?? req.body?.orderState ?? '').toUpperCase();
@@ -233,6 +279,8 @@ export function createOrderRouter({
             order_status: shopeeStatus,
           },
         });
+      } else if (order.platform === 'Website') {
+        updatedOrder = { ...order, status };
       } else {
         return res.status(409).json({
           error: 'platform_status_update_unsupported',
